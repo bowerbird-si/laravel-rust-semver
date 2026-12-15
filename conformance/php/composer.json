@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-semver-conformance",
+    "description": "The PHP oracle for laravel-rust-semver's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "composer/semver": "3.6.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
