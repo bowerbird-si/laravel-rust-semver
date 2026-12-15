@@ -12,6 +12,8 @@ homepage = "https://oss.bowerbird.si/semver/"
 authors = ["Bowerbird SI"]
 
 [workspace.dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-semver-core = { version = "0.1.0", path = "crates/laravel-rust-semver-core" }
 thiserror = "2"
 
 [workspace.lints.rust]
