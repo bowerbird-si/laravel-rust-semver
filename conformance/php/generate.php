@@ -245,6 +245,8 @@ function dispatch(array $case): array
                 CompilingMatcher::clear();
                 return $result;
             })(),
+            'constraint.compile' => buildConstraint($args['constraint'])
+                ->compile(Constraint::getOperatorConstant((string) $args['operator'])),
             'intervals.get' => (static function () use ($args): array {
                 Intervals::clear();
                 $res = Intervals::get(buildConstraint($args['constraint']));

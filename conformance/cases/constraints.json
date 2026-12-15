@@ -1425,6 +1425,444 @@
         "operator": "==",
         "version": "1.0.0.0"
       }
+    },
+    {
+      "id": "compile-match-all",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "match_all"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-match-none",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "match_none"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-eq-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "1.0.0.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-eq-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "1.0.0.0"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-eq-vs-lt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "1.0.0.0"
+        },
+        "operator": "<"
+      }
+    },
+    {
+      "id": "compile-eq-vs-ge",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "1.0.0.0"
+        },
+        "operator": ">="
+      }
+    },
+    {
+      "id": "compile-ne-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "1.0.0.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-ne-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "1.0.0.0"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-ne-vs-gt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "1.0.0.0"
+        },
+        "operator": ">"
+      }
+    },
+    {
+      "id": "compile-lt-vs-lt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<",
+          "version": "2.0.0.0"
+        },
+        "operator": "<"
+      }
+    },
+    {
+      "id": "compile-lt-vs-le",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<",
+          "version": "2.0.0.0"
+        },
+        "operator": "<="
+      }
+    },
+    {
+      "id": "compile-lt-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<",
+          "version": "2.0.0.0"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-lt-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<",
+          "version": "2.0.0.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-le-vs-gt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<=",
+          "version": "2.0.0.0"
+        },
+        "operator": ">"
+      }
+    },
+    {
+      "id": "compile-le-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<=",
+          "version": "2.0.0.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-gt-vs-gt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": ">",
+          "version": "1.0.0.0"
+        },
+        "operator": ">"
+      }
+    },
+    {
+      "id": "compile-gt-vs-ge",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": ">",
+          "version": "1.0.0.0"
+        },
+        "operator": ">="
+      }
+    },
+    {
+      "id": "compile-gt-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": ">",
+          "version": "1.0.0.0"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-ge-vs-lt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": ">=",
+          "version": "1.0.0.0"
+        },
+        "operator": "<"
+      }
+    },
+    {
+      "id": "compile-ge-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": ">=",
+          "version": "1.0.0.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-dev-eq-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "dev-main"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-dev-eq-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "dev-main"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-dev-eq-vs-lt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "dev-main"
+        },
+        "operator": "<"
+      }
+    },
+    {
+      "id": "compile-dev-ne-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "dev-main"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-dev-ne-vs-ne",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "dev-main"
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-dev-ne-vs-gt",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "!=",
+          "version": "dev-main"
+        },
+        "operator": ">"
+      }
+    },
+    {
+      "id": "compile-dev-lt-vs-eq",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "<",
+          "version": "dev-main"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-dev-escape-quotes",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "single",
+          "op": "==",
+          "version": "dev-it's\\test"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-multi-conj-caret",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "^1.2"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-multi-disj-or",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "^1.0 || ^2.0"
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-multi-conj-short-circuit-false",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "multi",
+          "constraints": [
+            {
+              "kind": "single",
+              "op": ">=",
+              "version": "1.0"
+            },
+            {
+              "kind": "match_none"
+            }
+          ],
+          "conjunctive": true
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-multi-disj-short-circuit-true",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "multi",
+          "constraints": [
+            {
+              "kind": "single",
+              "op": ">=",
+              "version": "1.0"
+            },
+            {
+              "kind": "match_all"
+            }
+          ],
+          "conjunctive": false
+        },
+        "operator": "=="
+      }
+    },
+    {
+      "id": "compile-multi-conj-all-true",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "multi",
+          "constraints": [
+            {
+              "kind": "match_all"
+            },
+            {
+              "kind": "single",
+              "op": "!=",
+              "version": "1.0"
+            }
+          ],
+          "conjunctive": true
+        },
+        "operator": "!="
+      }
+    },
+    {
+      "id": "compile-multi-disj-all-false",
+      "fn": "constraint.compile",
+      "args": {
+        "constraint": {
+          "kind": "multi",
+          "constraints": [
+            {
+              "kind": "match_none"
+            },
+            {
+              "kind": "single",
+              "op": "<",
+              "version": "dev-foo"
+            }
+          ],
+          "conjunctive": false
+        },
+        "operator": "=="
+      }
     }
   ]
 }

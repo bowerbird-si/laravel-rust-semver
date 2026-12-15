@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 542
+count = 576
 source = "self"
 
 [parity]
@@ -490,6 +490,13 @@ tests = [
 [[ability]]
 id = "constraint.compile"
 upstream = "ConstraintInterface::compile($otherOperator)"
-status = "diverged"
-reason = "PHP emits a PHP expression string for eval() optimization; Rust evaluates constraints directly in compiled native code via CompilingMatcher::match_constraint without runtime code generation."
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#compile-eq-vs-eq",
+  "conformance/fixtures/constraints.json#compile-le-vs-gt",
+  "conformance/fixtures/constraints.json#compile-dev-escape-quotes",
+  "conformance/fixtures/constraints.json#compile-multi-conj-caret",
+  "conformance/fixtures/constraints.json#compile-multi-disj-short-circuit-true",
+]

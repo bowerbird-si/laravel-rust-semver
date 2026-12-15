@@ -385,6 +385,69 @@ impl Constraint {
         }
     }
 
+    /// Emits the PHP expression string produced by `Constraint::compile($otherOperator)`.
+    ///
+    /// Returns the expression string only; this crate never evaluates generated PHP code.
+    #[must_use]
+    pub fn compile(&self, other_operator: Operator) -> String {
+        let exported = php_var_export_str(&self.version);
+
+        if self.version.starts_with("dev-") {
+            return match self.operator {
+                Operator::Eq => match other_operator {
+                    Operator::Eq => format!("$b && $v === {exported}"),
+                    Operator::Ne => format!("!$b || $v !== {exported}"),
+                    _ => "false".to_owned(),
+                },
+                Operator::Ne => match other_operator {
+                    Operator::Eq => format!("!$b || $v !== {exported}"),
+                    Operator::Ne => "true".to_owned(),
+                    _ => "!$b".to_owned(),
+                },
+                _ => "false".to_owned(),
+            };
+        }
+
+        if self.operator == Operator::Eq {
+            return match other_operator {
+                Operator::Eq => format!(r"\version_compare($v, {exported}, '==')"),
+                Operator::Ne => format!(r"$b || \version_compare($v, {exported}, '!=')"),
+                other => format!(r"!$b && \version_compare({exported}, $v, '{}')", other.as_str()),
+            };
+        }
+
+        if self.operator == Operator::Ne {
+            return match other_operator {
+                Operator::Eq => {
+                    format!(r"$b || (!$b && \version_compare($v, {exported}, '!='))")
+                }
+                Operator::Ne => "true".to_owned(),
+                _ => "!$b".to_owned(),
+            };
+        }
+
+        if matches!(self.operator, Operator::Lt | Operator::Le) {
+            if matches!(other_operator, Operator::Lt | Operator::Le) {
+                return "!$b".to_owned();
+            }
+        } else if matches!(other_operator, Operator::Gt | Operator::Ge) {
+            return "!$b".to_owned();
+        }
+
+        if other_operator == Operator::Ne {
+            return "true".to_owned();
+        }
+
+        let code_comparison = format!(r"\version_compare($v, {exported}, '{}')", self.operator.as_str());
+        if (self.operator == Operator::Le && other_operator == Operator::Gt)
+            || (self.operator == Operator::Ge && other_operator == Operator::Lt)
+        {
+            return format!(r"!$b && \version_compare($v, {exported}, '!=') && {code_comparison}");
+        }
+
+        format!("!$b && {code_comparison}")
+    }
+
     /// Returns the lower bound of this constraint (`Constraint::getLowerBound` in PHP).
     #[must_use]
     pub fn lower_bound(&self) -> Bound {
@@ -597,6 +660,38 @@ impl MultiConstraint {
         self.constraints.iter().all(|c| provider.matches(c))
     }
 
+    /// Emits the PHP expression string produced by `MultiConstraint::compile($otherOperator)`.
+    ///
+    /// Returns the expression string only; this crate never evaluates generated PHP code.
+    #[must_use]
+    pub fn compile(&self, other_operator: Operator) -> String {
+        let mut parts = Vec::with_capacity(self.constraints.len());
+        for constraint in &self.constraints {
+            let code = constraint.compile(other_operator);
+            if code == "true" {
+                if !self.conjunctive {
+                    return "true".to_owned();
+                }
+            } else if code == "false" {
+                if self.conjunctive {
+                    return "false".to_owned();
+                }
+            } else {
+                parts.push(format!("({code})"));
+            }
+        }
+
+        if parts.is_empty() {
+            return if self.conjunctive {
+                "true".to_owned()
+            } else {
+                "false".to_owned()
+            };
+        }
+
+        parts.join(if self.conjunctive { "&&" } else { "||" })
+    }
+
     /// Returns the lower bound of this multi-constraint (`MultiConstraint::getLowerBound` in PHP).
     #[must_use]
     pub fn lower_bound(&self) -> Bound {
@@ -686,6 +781,12 @@ impl MatchAllConstraint {
         true
     }
 
+    /// Emits `"true"` (`MatchAllConstraint::compile` in PHP).
+    #[must_use]
+    pub fn compile(&self, _other_operator: Operator) -> String {
+        "true".to_owned()
+    }
+
     /// Sets the pretty display string (`MatchAllConstraint::setPrettyString` in PHP).
     pub fn set_pretty_string(&mut self, pretty: Option<String>) {
         self.pretty_string = pretty;
@@ -737,6 +838,12 @@ impl MatchNoneConstraint {
     #[must_use]
     pub const fn matches(&self, _provider: &VersionConstraint) -> bool {
         false
+    }
+
+    /// Emits `"false"` (`MatchNoneConstraint::compile` in PHP).
+    #[must_use]
+    pub fn compile(&self, _other_operator: Operator) -> String {
+        "false".to_owned()
     }
 
     /// Sets the pretty display string (`MatchNoneConstraint::setPrettyString` in PHP).
@@ -797,6 +904,19 @@ impl VersionConstraint {
             Self::Multi(m) => m.matches(provider),
             Self::MatchAll(a) => a.matches(provider),
             Self::MatchNone(n) => n.matches(provider),
+        }
+    }
+
+    /// Emits the PHP expression string produced by `ConstraintInterface::compile($otherOperator)`.
+    ///
+    /// Returns the expression string only; this crate never evaluates generated PHP code.
+    #[must_use]
+    pub fn compile(&self, other_operator: Operator) -> String {
+        match self {
+            Self::Single(c) => c.compile(other_operator),
+            Self::Multi(m) => m.compile(other_operator),
+            Self::MatchAll(a) => a.compile(other_operator),
+            Self::MatchNone(n) => n.compile(other_operator),
         }
     }
 
@@ -877,4 +997,19 @@ impl From<MatchNoneConstraint> for VersionConstraint {
     fn from(value: MatchNoneConstraint) -> Self {
         Self::MatchNone(value)
     }
+}
+
+fn php_var_export_str(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('\'');
+    for ch in s.chars() {
+        match ch {
+            '\\' => out.push_str(r"\\"),
+            '\'' => out.push_str(r"\'"),
+            '\0' => out.push_str(r#"' . "\0" . '"#),
+            other => out.push(other),
+        }
+    }
+    out.push('\'');
+    out
 }

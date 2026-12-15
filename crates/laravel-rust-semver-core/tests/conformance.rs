@@ -361,6 +361,11 @@ fn constraints_conformance() {
                 CompilingMatcher::clear();
                 Ok(json!(res))
             }
+            "constraint.compile" => {
+                let c = build_constraint(&args["constraint"]);
+                let op = Operator::parse(args["operator"].as_str().unwrap()).unwrap();
+                Ok(json!(c.compile(op)))
+            }
             other => panic!("case `{id}` unknown fn `{other}`"),
         };
 

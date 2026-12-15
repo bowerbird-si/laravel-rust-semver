@@ -66,11 +66,12 @@ fn migrate_example() -> Result<(), laravel_rust_semver::Error> {
 | `Constraint`, `MultiConstraint`, `MatchAllConstraint`, `MatchNoneConstraint` | Same struct names, unified by `VersionConstraint` enum | `#[non_exhaustive]` enum replaces PHP's `ConstraintInterface` |
 | `Bound` | `Bound` | `Bound::compare_to` returns `Result<bool, Error>` |
 | `Interval`, `Intervals::get`, `compactConstraint`, `isSubsetOf`, `haveIntersections`, `clear` | `Interval`, `Intervals::get`, `compact_constraint`, `is_subset_of`, `have_intersections`, `clear` | `Intervals::get` returns a typed `IntervalSet` (`numeric()` and `branches()`) |
+| `Constraint::compile($op)` (and siblings) | `VersionConstraint::compile(op)` (and `Constraint`, `MultiConstraint`, `MatchAllConstraint`, `MatchNoneConstraint`) | Emits the identical PHP expression string without evaluating it |
 | `CompilingMatcher::match($c, $op, $v)`, `clear()` | `CompilingMatcher::match_constraint(&c, op, v)`, `clear()` | Native evaluation without `eval()` |
 
 ## Deliberate differences from PHP
 
-- **`ConstraintInterface::compile($otherOperator)` (`constraint.compile`)**: PHP generates a PHP source expression string so `CompilingMatcher` can run it with `eval()`. Rust evaluates constraints natively in compiled machine code via `CompilingMatcher::match_constraint`, so `compile()` is not exposed.
+None. All 39 abilities of `composer/semver` 3.6.1 are covered. Note that `compile(other_operator)` returns the same PHP expression text as upstream for string-level parity and is never evaluated; `CompilingMatcher::match_constraint` evaluates constraints natively in Rust.
 
 ## Migration traps
 
