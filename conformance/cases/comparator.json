@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "id": "cmp-gt-true",
+      "fn": "comparator.greater_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-gt-eq",
+      "fn": "comparator.greater_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-gt-false",
+      "fn": "comparator.greater_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-gt-num-vs-dev",
+      "fn": "comparator.greater_than",
+      "args": {
+        "version1": "1.26.0",
+        "version2": "dev-foo"
+      }
+    },
+    {
+      "id": "cmp-gt-dev-vs-dev",
+      "fn": "comparator.greater_than",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "dev-master"
+      }
+    },
+    {
+      "id": "cmp-ge-gt",
+      "fn": "comparator.greater_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-ge-eq",
+      "fn": "comparator.greater_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-ge-lt",
+      "fn": "comparator.greater_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-lt-gt",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-lt-eq",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-lt-lt",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-lt-vs-dev",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "1.0.0",
+        "version2": "1.2-dev"
+      }
+    },
+    {
+      "id": "cmp-lt-dev-vs-num",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-lt-dev-vs-dev",
+      "fn": "comparator.less_than",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "dev-bar"
+      }
+    },
+    {
+      "id": "cmp-le-gt",
+      "fn": "comparator.less_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-le-eq",
+      "fn": "comparator.less_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-le-lt",
+      "fn": "comparator.less_than_or_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-eq-false",
+      "fn": "comparator.equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-eq-true",
+      "fn": "comparator.equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-eq-dev-vs-num",
+      "fn": "comparator.equal_to",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "1.26.0"
+      }
+    },
+    {
+      "id": "cmp-eq-dev-same",
+      "fn": "comparator.equal_to",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "dev-foo"
+      }
+    },
+    {
+      "id": "cmp-eq-dev-diff",
+      "fn": "comparator.equal_to",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "dev-bar"
+      }
+    },
+    {
+      "id": "cmp-ne-true",
+      "fn": "comparator.not_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-ne-false",
+      "fn": "comparator.not_equal_to",
+      "args": {
+        "version1": "1.25.0",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-ne-dev-diff",
+      "fn": "comparator.not_equal_to",
+      "args": {
+        "version1": "dev-foo",
+        "version2": "dev-bar"
+      }
+    },
+    {
+      "id": "cmp-op-beta-lt",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0-beta2.1",
+        "operator": "<",
+        "version2": "1.25.0-b.3"
+      }
+    },
+    {
+      "id": "cmp-op-b-lt-beta",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0-b2.1",
+        "operator": "<",
+        "version2": "1.25.0beta.3"
+      }
+    },
+    {
+      "id": "cmp-op-b-lt-rc",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0-b-2.1",
+        "operator": "<",
+        "version2": "1.25.0-rc"
+      }
+    },
+    {
+      "id": "cmp-op-beta-eq-b",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0-beta2.1",
+        "operator": "==",
+        "version2": "1.25.0-b.2.1"
+      }
+    },
+    {
+      "id": "cmp-op-eq-single",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0",
+        "operator": "=",
+        "version2": "1.25.0"
+      }
+    },
+    {
+      "id": "cmp-op-ne-angle",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.25.0",
+        "operator": "<>",
+        "version2": "1.24.0"
+      }
+    },
+    {
+      "id": "cmp-op-patch-gt-stable",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.0.0.0-patch1",
+        "operator": ">",
+        "version2": "1.0.0.0"
+      }
+    },
+    {
+      "id": "cmp-op-invalid",
+      "fn": "comparator.compare",
+      "args": {
+        "version1": "1.0.0",
+        "operator": "!==",
+        "version2": "1.0.0"
+      }
+    }
+  ]
+}

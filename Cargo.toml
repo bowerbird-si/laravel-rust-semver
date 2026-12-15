@@ -12,8 +12,8 @@ homepage = "https://oss.bowerbird.si/semver/"
 authors = ["Bowerbird SI"]
 
 [workspace.dependencies]
-# The framework, when a crate needs it (add `laravel-rust.workspace = true` to that crate):
-# laravel-rust = { version = "0.3", default-features = false }
+thiserror = "2"
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"

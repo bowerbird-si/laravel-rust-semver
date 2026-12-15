@@ -1,0 +1,2116 @@
+{
+  "cases": [
+    {
+      "id": "parse-stability-major",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1"
+      }
+    },
+    {
+      "id": "parse-stability-major-minor",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "parse-stability-semver",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.2.1"
+      }
+    },
+    {
+      "id": "parse-stability-v-prefix",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "v3.2.1"
+      }
+    },
+    {
+      "id": "parse-stability-branch-x-dev",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "v2.0.x-dev"
+      }
+    },
+    {
+      "id": "parse-stability-branch-x-dev-ref",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "v2.0.x-dev#abc123"
+      }
+    },
+    {
+      "id": "parse-stability-branch-x-dev-slash-ref",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "v2.0.x-dev#trunk/@123"
+      }
+    },
+    {
+      "id": "parse-stability-rc",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.0-RC2"
+      }
+    },
+    {
+      "id": "parse-stability-dev-master",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "dev-master"
+      }
+    },
+    {
+      "id": "parse-stability-dev-suffix",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-dev"
+      }
+    },
+    {
+      "id": "parse-stability-dev-plus",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "dev-feature+issue-1"
+      }
+    },
+    {
+      "id": "parse-stability-p1",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-p1"
+      }
+    },
+    {
+      "id": "parse-stability-pl2",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-pl2"
+      }
+    },
+    {
+      "id": "parse-stability-patch",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-patch"
+      }
+    },
+    {
+      "id": "parse-stability-alpha5",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-alpha5"
+      }
+    },
+    {
+      "id": "parse-stability-beta",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "3.1.2-beta"
+      }
+    },
+    {
+      "id": "parse-stability-upper-b1",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "2.0B1"
+      }
+    },
+    {
+      "id": "parse-stability-short-a1",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.2.0a1"
+      }
+    },
+    {
+      "id": "parse-stability-underscore-a1",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.2_a1"
+      }
+    },
+    {
+      "id": "parse-stability-lower-rc1",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "2.0.0rc1"
+      }
+    },
+    {
+      "id": "parse-stability-alpha-build-meta",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0.0-alpha11+cs-1.1.0"
+      }
+    },
+    {
+      "id": "parse-stability-underscore-dev",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1-2_dev"
+      }
+    },
+    {
+      "id": "parse-stability-alpha-dev",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0.0-alpha1-dev"
+      }
+    },
+    {
+      "id": "normalize-stability-rc-lower",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "rc"
+      }
+    },
+    {
+      "id": "normalize-stability-rc-upper",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "RC"
+      }
+    },
+    {
+      "id": "normalize-stability-beta-mixed",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "BeTa"
+      }
+    },
+    {
+      "id": "normalize-stability-alpha",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "alpha"
+      }
+    },
+    {
+      "id": "normalize-stability-dev",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "DEV"
+      }
+    },
+    {
+      "id": "normalize-stability-stable",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "stable"
+      }
+    },
+    {
+      "id": "normalize-stability-invalid",
+      "fn": "version_parser.normalize_stability",
+      "args": {
+        "stability": "snapshot"
+      }
+    },
+    {
+      "id": "is-valid-branch-x-dev",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "0.x-dev"
+      }
+    },
+    {
+      "id": "is-valid-dev-branch",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "dev-develop"
+      }
+    },
+    {
+      "id": "is-valid-semver",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "1.0.2"
+      }
+    },
+    {
+      "id": "is-valid-four-part",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "1.0.2.5"
+      }
+    },
+    {
+      "id": "is-valid-five-part-false",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "1.0.2.5.5"
+      }
+    },
+    {
+      "id": "is-valid-invalid-word",
+      "fn": "version_parser.is_valid",
+      "args": {
+        "version": "foo"
+      }
+    },
+    {
+      "id": "normalize-three-part",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "normalize-four-part",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.2.3.4"
+      }
+    },
+    {
+      "id": "normalize-rc-dev-compact",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0RC1dev"
+      }
+    },
+    {
+      "id": "normalize-rc-case-insensitive",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-rC15-dev"
+      }
+    },
+    {
+      "id": "normalize-rc-dot-delimiters",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0.RC.15-dev"
+      }
+    },
+    {
+      "id": "normalize-rc-uppercase",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-rc1"
+      }
+    },
+    {
+      "id": "normalize-patch-pl-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0.pl3-dev"
+      }
+    },
+    {
+      "id": "normalize-two-part-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0-dev"
+      }
+    },
+    {
+      "id": "normalize-zero",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "0"
+      }
+    },
+    {
+      "id": "normalize-max-five-digit-major",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "99999"
+      }
+    },
+    {
+      "id": "normalize-beta-no-num",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "10.4.13-beta"
+      }
+    },
+    {
+      "id": "normalize-beta-compact",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "10.4.13beta2"
+      }
+    },
+    {
+      "id": "normalize-beta-dot-num",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "10.4.13beta.2"
+      }
+    },
+    {
+      "id": "normalize-beta-zero",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "v1.13.11-beta.0"
+      }
+    },
+    {
+      "id": "normalize-beta-zero-already-norm",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.13.11.0-beta0"
+      }
+    },
+    {
+      "id": "normalize-shorthand-b",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "10.4.13-b"
+      }
+    },
+    {
+      "id": "normalize-shorthand-b5",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "10.4.13-b5"
+      }
+    },
+    {
+      "id": "normalize-strip-v",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "v1.0.0"
+      }
+    },
+    {
+      "id": "normalize-stable-lower",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-stable"
+      }
+    },
+    {
+      "id": "normalize-stable-upper-quirk",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-STABLE"
+      }
+    },
+    {
+      "id": "normalize-date-ym-classical",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010.01"
+      }
+    },
+    {
+      "id": "normalize-date-ymd-classical",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010.01.02"
+      }
+    },
+    {
+      "id": "normalize-date-ymy-classical",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010.1.555"
+      }
+    },
+    {
+      "id": "normalize-calver-yyyymmdd",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20230131.0.0"
+      }
+    },
+    {
+      "id": "normalize-calver-yyyymmddhhmm",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "202301310000.0.0"
+      }
+    },
+    {
+      "id": "normalize-date-v-prefix",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "v20100102"
+      }
+    },
+    {
+      "id": "normalize-date-compact",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102"
+      }
+    },
+    {
+      "id": "normalize-date-compact-dot-0",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102.0"
+      }
+    },
+    {
+      "id": "normalize-date-compact-dot-1-0",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102.1.0"
+      }
+    },
+    {
+      "id": "normalize-date-earliest-6digit",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "100000"
+      }
+    },
+    {
+      "id": "normalize-datetime-dashes-dots",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010-01-02-10-20-30.0.3"
+      }
+    },
+    {
+      "id": "normalize-datetime-dashes-dot-5",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010-01-02-10-20-30.5"
+      }
+    },
+    {
+      "id": "normalize-date-dashes",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010-01-02"
+      }
+    },
+    {
+      "id": "normalize-date-dashes-dot-5",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2010-01-02.5"
+      }
+    },
+    {
+      "id": "normalize-datetime-dash",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102-203040"
+      }
+    },
+    {
+      "id": "normalize-date-x-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102.x-dev"
+      }
+    },
+    {
+      "id": "normalize-datetime-x-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102.203040.x-dev"
+      }
+    },
+    {
+      "id": "normalize-datetime-plus-num",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102203040-10"
+      }
+    },
+    {
+      "id": "normalize-datetime-patch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102-203040-p1"
+      }
+    },
+    {
+      "id": "normalize-date-ym-dot-0",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "201903.0"
+      }
+    },
+    {
+      "id": "normalize-date-ym-x-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "201903.x-dev"
+      }
+    },
+    {
+      "id": "normalize-date-ym-patch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "201903.0-p2"
+      }
+    },
+    {
+      "id": "normalize-dev-master",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-master"
+      }
+    },
+    {
+      "id": "normalize-master-bc",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "master"
+      }
+    },
+    {
+      "id": "normalize-trunk-bc",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "trunk"
+      }
+    },
+    {
+      "id": "normalize-default-bc",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "default"
+      }
+    },
+    {
+      "id": "normalize-dev-trunk",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-trunk"
+      }
+    },
+    {
+      "id": "normalize-numeric-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.x-dev"
+      }
+    },
+    {
+      "id": "normalize-dev-feature",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-feature-foo"
+      }
+    },
+    {
+      "id": "normalize-dev-upper-prefix",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "DEV-FOOBAR"
+      }
+    },
+    {
+      "id": "normalize-dev-slash",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-feature/foo"
+      }
+    },
+    {
+      "id": "normalize-dev-plus",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-feature+issue-1"
+      }
+    },
+    {
+      "id": "normalize-alias-ignored",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-master as 1.0.0"
+      }
+    },
+    {
+      "id": "normalize-alias-caret-ignored",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-load-varnish-only-when-used as ^2.0"
+      }
+    },
+    {
+      "id": "normalize-alias-stability-ignored",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-load-varnish-only-when-used@dev as ^2.0@dev"
+      }
+    },
+    {
+      "id": "normalize-stability-meta-ignored",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0+foo@dev"
+      }
+    },
+    {
+      "id": "normalize-dev-stability-ignored",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-load-varnish-only-when-used@stable"
+      }
+    },
+    {
+      "id": "normalize-meta-beta",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-beta.5+foo"
+      }
+    },
+    {
+      "id": "normalize-meta-plain",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0+foo"
+      }
+    },
+    {
+      "id": "normalize-meta-alpha-multi",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-alpha.3.1+foo"
+      }
+    },
+    {
+      "id": "normalize-meta-alpha-dash",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-alpha-2.1-3+foo"
+      }
+    },
+    {
+      "id": "normalize-meta-with-alias",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0+foo as 2.0"
+      }
+    },
+    {
+      "id": "normalize-zero-padding-four",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "00.01.03.04"
+      }
+    },
+    {
+      "id": "normalize-zero-padding-major",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "0700"
+      }
+    },
+    {
+      "id": "normalize-zero-padding-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "041.x-dev"
+      }
+    },
+    {
+      "id": "normalize-zero-padding-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-041.003"
+      }
+    },
+    {
+      "id": "normalize-dev-spaces",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-foo bar"
+      }
+    },
+    {
+      "id": "normalize-space-trim-left",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": " 1.0.0"
+      }
+    },
+    {
+      "id": "normalize-space-trim-right",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0 "
+      }
+    },
+    {
+      "id": "normalize-err-empty",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": ""
+      }
+    },
+    {
+      "id": "normalize-err-single-letter",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "a"
+      }
+    },
+    {
+      "id": "normalize-err-unknown-modifier",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0-meh"
+      }
+    },
+    {
+      "id": "normalize-err-five-segments",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0.0.0"
+      }
+    },
+    {
+      "id": "normalize-err-non-dev-arbitrary",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "feature-foo"
+      }
+    },
+    {
+      "id": "normalize-err-metadata-space",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0+foo bar"
+      }
+    },
+    {
+      "id": "normalize-err-maven-snapshot",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.1-SNAPSHOT"
+      }
+    },
+    {
+      "id": "normalize-err-dev-lt",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0.0<1.0.5-dev"
+      }
+    },
+    {
+      "id": "normalize-err-space-suffix-dev",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "foo bar-dev"
+      }
+    },
+    {
+      "id": "normalize-err-internal-space",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0 .2"
+      }
+    },
+    {
+      "id": "normalize-err-only-as",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": " as "
+      }
+    },
+    {
+      "id": "normalize-err-only-alias",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": " as 1.2"
+      }
+    },
+    {
+      "id": "normalize-err-caret-only",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "^"
+      }
+    },
+    {
+      "id": "normalize-err-tilde-constraint",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "~1"
+      }
+    },
+    {
+      "id": "normalize-err-caret-constraint",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "^1"
+      }
+    },
+    {
+      "id": "normalize-err-wildcard",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.*"
+      }
+    },
+    {
+      "id": "normalize-err-date-four-bits",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "20100102.0.3.4"
+      }
+    },
+    {
+      "id": "normalize-err-six-digit-four-bits",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "100000.0.0.0"
+      }
+    },
+    {
+      "id": "normalize-err-calver-7-digits",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "2023013.0.0"
+      }
+    },
+    {
+      "id": "normalize-err-calver-9-digits",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "202301311.0.0"
+      }
+    },
+    {
+      "id": "normalize-err-bad-alias-caret",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "^2.0",
+        "full_version": "1.0.0+foo as ^2.0"
+      }
+    },
+    {
+      "id": "normalize-err-bad-alias-tilde",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "~2.0",
+        "full_version": "1.0.0+foo as  ~2.0"
+      }
+    },
+    {
+      "id": "normalize-err-bad-alias-lt-stab",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "<2.0@dev",
+        "full_version": "1.0.0+foo@dev as <2.0@dev"
+      }
+    },
+    {
+      "id": "normalize-err-bad-source-caret",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "^2.0",
+        "full_version": "^2.0 as 1.0.0+foo"
+      }
+    },
+    {
+      "id": "normalize-err-bad-source-lt-stab",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "<2.0@dev",
+        "full_version": "<2.0@dev as 1.2.3@dev"
+      }
+    },
+    {
+      "id": "normalize-branch-v-x",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "v1.x"
+      }
+    },
+    {
+      "id": "normalize-branch-v-star",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "v1.*"
+      }
+    },
+    {
+      "id": "normalize-branch-v-digits",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "v1.0"
+      }
+    },
+    {
+      "id": "normalize-branch-digits",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "2.0"
+      }
+    },
+    {
+      "id": "normalize-branch-long-x",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "v1.0.x"
+      }
+    },
+    {
+      "id": "normalize-branch-long-star",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "v1.0.3.*"
+      }
+    },
+    {
+      "id": "normalize-branch-three-digits",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "2.4.4"
+      }
+    },
+    {
+      "id": "normalize-branch-master",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "master"
+      }
+    },
+    {
+      "id": "normalize-branch-trunk",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "trunk"
+      }
+    },
+    {
+      "id": "normalize-branch-feature",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "feature-a"
+      }
+    },
+    {
+      "id": "normalize-branch-upper",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "FOOBAR"
+      }
+    },
+    {
+      "id": "normalize-branch-plus",
+      "fn": "version_parser.normalize_branch",
+      "args": {
+        "name": "feature+issue-1"
+      }
+    },
+    {
+      "id": "normalize-default-branch-master",
+      "fn": "version_parser.normalize_default_branch",
+      "args": {
+        "name": "dev-master"
+      }
+    },
+    {
+      "id": "normalize-default-branch-default",
+      "fn": "version_parser.normalize_default_branch",
+      "args": {
+        "name": "dev-default"
+      }
+    },
+    {
+      "id": "normalize-default-branch-trunk",
+      "fn": "version_parser.normalize_default_branch",
+      "args": {
+        "name": "dev-trunk"
+      }
+    },
+    {
+      "id": "normalize-default-branch-other",
+      "fn": "version_parser.normalize_default_branch",
+      "args": {
+        "name": "dev-main"
+      }
+    },
+    {
+      "id": "normalize-default-branch-numeric",
+      "fn": "version_parser.normalize_default_branch",
+      "args": {
+        "name": "1.0.0.0"
+      }
+    },
+    {
+      "id": "numeric-alias-0-x-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "0.x-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-1-0-x-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.0.x-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-1-x-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.x-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-1-2-x-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.2.x-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-1-2-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.2-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-1-dev",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1-dev"
+      }
+    },
+    {
+      "id": "numeric-alias-dev-develop",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "dev-develop"
+      }
+    },
+    {
+      "id": "numeric-alias-dev-master",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "dev-master"
+      }
+    },
+    {
+      "id": "parse-c-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "*"
+      }
+    },
+    {
+      "id": "parse-c-v-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "v*"
+      }
+    },
+    {
+      "id": "parse-c-star-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "*.*"
+      }
+    },
+    {
+      "id": "parse-c-v-star-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "v*.*"
+      }
+    },
+    {
+      "id": "parse-c-star-x-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "*.x.*"
+      }
+    },
+    {
+      "id": "parse-c-x-X-x-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "x.X.x.*"
+      }
+    },
+    {
+      "id": "parse-c-ne-angle",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<>1.0.0"
+      }
+    },
+    {
+      "id": "parse-c-ne-bang",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "!=1.0.0"
+      }
+    },
+    {
+      "id": "parse-c-gt",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">1.0.0"
+      }
+    },
+    {
+      "id": "parse-c-lt-4",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<1.2.3.4"
+      }
+    },
+    {
+      "id": "parse-c-le",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<=1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-ge",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-eq-single",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "=1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-eq-double",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "==1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-exact",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-exact-pad",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "=1.0"
+      }
+    },
+    {
+      "id": "parse-c-short-b5",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3b5"
+      }
+    },
+    {
+      "id": "parse-c-short-a1",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3a1"
+      }
+    },
+    {
+      "id": "parse-c-short-p",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3p1234"
+      }
+    },
+    {
+      "id": "parse-c-short-pl",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3pl1234"
+      }
+    },
+    {
+      "id": "parse-c-space-ge",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">= 1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-space-lt",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "< 1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-space-gt",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "> 1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-ge-dev-master",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=dev-master"
+      }
+    },
+    {
+      "id": "parse-c-dev-master",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-master"
+      }
+    },
+    {
+      "id": "parse-c-dev-feature",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-feature-a"
+      }
+    },
+    {
+      "id": "parse-c-dev-caps",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-CAPS"
+      }
+    },
+    {
+      "id": "parse-c-alias-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-master as 1.0.0"
+      }
+    },
+    {
+      "id": "parse-c-lt-stable-override",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<1.2.3.4-stable"
+      }
+    },
+    {
+      "id": "parse-c-ge-stable-override",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.2.3.4-stable"
+      }
+    },
+    {
+      "id": "parse-c-lt-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<1.2.3-beta1"
+      }
+    },
+    {
+      "id": "parse-c-ge-alpha",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.2.3-alpha1"
+      }
+    },
+    {
+      "id": "parse-c-lt-rc",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<1.2.3-RC1"
+      }
+    },
+    {
+      "id": "parse-c-ge-rc-lower",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.2.3-rc1"
+      }
+    },
+    {
+      "id": "parse-c-lt-beta-no-dash-quirk",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "<1.0beta"
+      }
+    },
+    {
+      "id": "parse-c-stability-eq-ignored",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0@dev"
+      }
+    },
+    {
+      "id": "parse-c-stability-ge-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.0@beta"
+      }
+    },
+    {
+      "id": "parse-c-stability-ge-upper-stable-quirk",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.0@STABLE"
+      }
+    },
+    {
+      "id": "parse-c-stability-alias-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-load-varnish-only-when-used@dev as ^2.0@dev"
+      }
+    },
+    {
+      "id": "parse-c-dev-ref-hash",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0.x-dev#abcd123"
+      }
+    },
+    {
+      "id": "parse-c-dev-ref-slash",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0.x-dev#trunk/@123"
+      }
+    },
+    {
+      "id": "parse-c-dev-branch-ref",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-feature#abc123"
+      }
+    },
+    {
+      "id": "parse-c-wild-v2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "v2.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-2-star-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.*.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-20",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "20.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-2-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.0.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-2-x",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.x"
+      }
+    },
+    {
+      "id": "parse-c-wild-2-10-X",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.10.X"
+      }
+    },
+    {
+      "id": "parse-c-wild-2-1-3",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.1.3.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-0-star",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "0.*"
+      }
+    },
+    {
+      "id": "parse-c-wild-0-x-x",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "0.x.x"
+      }
+    },
+    {
+      "id": "parse-c-tilde-v1",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~v1"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.0"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-0-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.0.0"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-3",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-3-4",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2.3.4"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2-beta"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-b2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2-b2"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-upper-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2-BETA2"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-2-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2.2-dev"
+      }
+    },
+    {
+      "id": "parse-c-tilde-1-2-2-stable",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2.2-stable"
+      }
+    },
+    {
+      "id": "parse-c-tilde-build-meta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2.3+build"
+      }
+    },
+    {
+      "id": "parse-c-tilde-calver",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~201903.0"
+      }
+    },
+    {
+      "id": "parse-c-tilde-calver-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~201903.0-beta"
+      }
+    },
+    {
+      "id": "parse-c-tilde-calver-stable",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~201903.205830.1-stable"
+      }
+    },
+    {
+      "id": "parse-c-tilde-2-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-tilde-2-0-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.0.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-tilde-2-0-3-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.0.3.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-tilde-0-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~0.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-caret-v1",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^v1"
+      }
+    },
+    {
+      "id": "parse-c-caret-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.0"
+      }
+    },
+    {
+      "id": "parse-c-caret-1-2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.2"
+      }
+    },
+    {
+      "id": "parse-c-caret-1-2-3-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.2.3-beta.2"
+      }
+    },
+    {
+      "id": "parse-c-caret-1-2-3-4",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.2.3.4"
+      }
+    },
+    {
+      "id": "parse-c-caret-1-2-3",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.2.3"
+      }
+    },
+    {
+      "id": "parse-c-caret-1-2-3-build",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.2.3+build"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-2-3",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.2.3"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.2"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-2-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.2.0"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-0-3",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.0.3"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-0-3-alpha",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.0.3-alpha"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-0-3-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.0.3-dev"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-0-3-stable",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.0.3-stable"
+      }
+    },
+    {
+      "id": "parse-c-caret-calver",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^201903.0"
+      }
+    },
+    {
+      "id": "parse-c-caret-calver-stable",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^201903.205830.1-stable"
+      }
+    },
+    {
+      "id": "parse-c-caret-2-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^2.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-caret-2-0-star-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^2.0.*-dev"
+      }
+    },
+    {
+      "id": "parse-c-caret-2-0-3-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^2.0.3.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-caret-0-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^0.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-v1-v2",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "v1 - v2"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-full",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3 - 2.3.4.5"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-beta-partial",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2-beta - 2.3"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-beta-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2-beta - 2.3-dev"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-rc-patch",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2-RC - 2.3.1"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-alpha-rc",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2.3-alpha - 2.3-RC"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-1-2-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1 - 2.0"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-1-2-1",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1 - 2.1"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-1-2-to-2-1-0",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2 - 2.1.0"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "2.0.x-dev - 3.0.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-hyphen-0-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "0.x-dev - 1.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-3-x-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "3.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-3-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "3-dev"
+      }
+    },
+    {
+      "id": "parse-c-dev-3-x",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-3.x"
+      }
+    },
+    {
+      "id": "parse-c-foobar-dev-recover",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "foobar-dev"
+      }
+    },
+    {
+      "id": "parse-c-3-next-dev-recover",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "3.next-dev"
+      }
+    },
+    {
+      "id": "parse-c-foobar-dev-alias",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "foobar-dev as 2.1.0"
+      }
+    },
+    {
+      "id": "parse-c-foobar-dev-alias-or",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "foobar-dev as 2.1.0 || 3.5 as 1.5"
+      }
+    },
+    {
+      "id": "parse-c-typo-caret-dot",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1."
+      }
+    },
+    {
+      "id": "parse-c-typo-tilde-dot",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1."
+      }
+    },
+    {
+      "id": "parse-c-typo-trailing-dot",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2."
+      }
+    },
+    {
+      "id": "parse-c-typo-dot-dot-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2..dev"
+      }
+    },
+    {
+      "id": "parse-c-typo-dash-dot-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2-.dev"
+      }
+    },
+    {
+      "id": "parse-c-typo-under-dash-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.2_-dev"
+      }
+    },
+    {
+      "id": "parse-c-complex-or-and",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.5.9|~2.6,>=2.6.2"
+      }
+    },
+    {
+      "id": "parse-c-and-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0,<=3.0"
+      }
+    },
+    {
+      "id": "parse-c-and-space",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0 <=3.0"
+      }
+    },
+    {
+      "id": "parse-c-and-padded",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "  > 2.0  ,  <=  3.0 "
+      }
+    },
+    {
+      "id": "parse-c-and-stability",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.1.0-alpha4,<1.2.x-dev"
+      }
+    },
+    {
+      "id": "parse-c-or-precedence-pipe",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0,<2.0.5 | >2.0.6"
+      }
+    },
+    {
+      "id": "parse-c-or-precedence-double",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0,<2.0.5 || >2.0.6"
+      }
+    },
+    {
+      "id": "parse-c-or-contiguous-collapse",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1.0 || ^2.0 || ^3.0"
+      }
+    },
+    {
+      "id": "parse-c-multi-stability-flags",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0@stable,<=3.0@dev"
+      }
+    },
+    {
+      "id": "parse-c-multi-bare-stability",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0@stable,@dev"
+      }
+    },
+    {
+      "id": "parse-c-or-zero-stability",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0@stable || 0@dev"
+      }
+    },
+    {
+      "id": "parse-c-err-empty",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ""
+      }
+    },
+    {
+      "id": "parse-c-err-invalid-mod",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0.0-meh"
+      }
+    },
+    {
+      "id": "parse-c-err-ruby-tilde-gt",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~>1.2"
+      }
+    },
+    {
+      "id": "parse-c-err-bad-ref",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0#abcd123"
+      }
+    },
+    {
+      "id": "parse-c-err-double-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0,,<=3.0"
+      }
+    },
+    {
+      "id": "parse-c-err-triple-pipe",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">2.0 ||| <=3.0"
+      }
+    },
+    {
+      "id": "parse-c-err-leading-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ",^1@dev"
+      }
+    },
+    {
+      "id": "parse-c-err-leading-or",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "|| ^1@dev"
+      }
+    },
+    {
+      "id": "parse-c-err-trailing-or",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1@dev ||"
+      }
+    },
+    {
+      "id": "parse-c-err-trailing-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^1@dev ,"
+      }
+    },
+    {
+      "id": "parse-c-err-caret-wildcard",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^2.0.*"
+      }
+    },
+    {
+      "id": "parse-c-err-caret-x-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^2.0.x-beta"
+      }
+    },
+    {
+      "id": "parse-c-err-tilde-wildcard",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.0.*"
+      }
+    },
+    {
+      "id": "parse-c-err-tilde-x-beta",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~2.x-beta"
+      }
+    },
+    {
+      "id": "parse-c-err-hyphen-wildcard",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.x - 2.*"
+      }
+    },
+    {
+      "id": "parse-c-err-star-dev",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "*-dev"
+      }
+    },
+    {
+      "id": "parse-c-err-dev-lt-nonbranch",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0.0-dev<1.0.5-dev"
+      }
+    },
+    {
+      "id": "parse-c-err-bare-caret",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^"
+      }
+    },
+    {
+      "id": "parse-c-err-bare-tilde",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~"
+      }
+    },
+    {
+      "id": "parse-c-err-or-bare-caret",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^8 || ^"
+      }
+    }
+  ]
+}

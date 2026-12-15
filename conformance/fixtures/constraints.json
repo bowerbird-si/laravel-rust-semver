@@ -1,0 +1,2053 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "composer/semver": "3.6.1"
+        }
+    },
+    "group": "constraints",
+    "cases": [
+        {
+            "id": "constraint-new-eq-alt",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "=",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "ok": {
+                    "operator": "==",
+                    "version": "1.0.0.0",
+                    "string": "== 1.0.0.0",
+                    "pretty": "== 1.0.0.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-ne-alt",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "<>",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "ok": {
+                    "operator": "!=",
+                    "version": "1.0.0.0",
+                    "string": "!= 1.0.0.0",
+                    "pretty": "!= 1.0.0.0",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-lt",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "<",
+                "version": "2.0.0.0-dev"
+            },
+            "out": {
+                "ok": {
+                    "operator": "<",
+                    "version": "2.0.0.0-dev",
+                    "string": "< 2.0.0.0-dev",
+                    "pretty": "< 2.0.0.0-dev",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-le",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "<=",
+                "version": "2.0.0.0"
+            },
+            "out": {
+                "ok": {
+                    "operator": "<=",
+                    "version": "2.0.0.0",
+                    "string": "<= 2.0.0.0",
+                    "pretty": "<= 2.0.0.0",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-gt",
+            "fn": "constraint.new",
+            "args": {
+                "operator": ">",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "ok": {
+                    "operator": ">",
+                    "version": "1.0.0.0",
+                    "string": "> 1.0.0.0",
+                    "pretty": "> 1.0.0.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": false
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-ge",
+            "fn": "constraint.new",
+            "args": {
+                "operator": ">=",
+                "version": "1.0.0.0-dev"
+            },
+            "out": {
+                "ok": {
+                    "operator": ">=",
+                    "version": "1.0.0.0-dev",
+                    "string": ">= 1.0.0.0-dev",
+                    "pretty": ">= 1.0.0.0-dev",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-dev",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "==",
+                "version": "dev-main"
+            },
+            "out": {
+                "ok": {
+                    "operator": "==",
+                    "version": "dev-main",
+                    "string": "== dev-main",
+                    "pretty": "== dev-main",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-pretty",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "==",
+                "version": "1.0.0.0",
+                "pretty": "v1.0"
+            },
+            "out": {
+                "ok": {
+                    "operator": "==",
+                    "version": "1.0.0.0",
+                    "string": "== 1.0.0.0",
+                    "pretty": "v1.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-pretty-null",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "==",
+                "version": "1.0.0.0",
+                "pretty": null
+            },
+            "out": {
+                "ok": {
+                    "operator": "==",
+                    "version": "1.0.0.0",
+                    "string": "== 1.0.0.0",
+                    "pretty": "== 1.0.0.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "constraint-new-invalid-op",
+            "fn": "constraint.new",
+            "args": {
+                "operator": "~",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid operator \"~\" given, expected one of: =, ==, <, <=, >, >=, <>, !="
+                }
+            }
+        },
+        {
+            "id": "vc-num-lt",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0.0",
+                "b": "1.0.0.0",
+                "operator": "<",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-dev-lt-alpha",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-dev",
+                "b": "1.0-alpha",
+                "operator": "<",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-alpha-eq-a",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-alpha",
+                "b": "1.0-a",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-beta-eq-b",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-beta",
+                "b": "1.0-b",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-rc-eq-upper",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-rc",
+                "b": "1.0-RC",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-patch-eq-pl",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-patch1",
+                "b": "1.0-pl1",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-patch-gt-num",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0-patch",
+                "b": "1.0.0",
+                "operator": ">",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-leading-zero",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "01.02",
+                "b": "1.2",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-eq-same",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "dev-foo",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-eq-diff",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "dev-bar",
+                "operator": "==",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "vc-branch-ne-diff",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "dev-bar",
+                "operator": "!=",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-ne-num",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "1.0.0",
+                "operator": "!=",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-lt-no-cb",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "1.0.0",
+                "operator": "<",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "vc-branch-lt-cb",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-foo",
+                "b": "1.0.0",
+                "operator": "<",
+                "compare_branches": true
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-gt-cb",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0.0",
+                "b": "dev-foo",
+                "operator": ">",
+                "compare_branches": true
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "vc-branch-both-lt-cb",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "dev-alpha",
+                "b": "dev-beta",
+                "operator": "<",
+                "compare_branches": true
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "vc-invalid-op",
+            "fn": "constraint.version_compare",
+            "args": {
+                "a": "1.0",
+                "b": "2.0",
+                "operator": "!==",
+                "compare_branches": false
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid operator \"!==\" given, expected one of: =, ==, <, <=, >, >=, <>, !="
+                }
+            }
+        },
+        {
+            "id": "ms-eq-eq-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "2",
+                "b_op": "==",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-eq-eq-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "2",
+                "b_op": "==",
+                "b_ver": "1",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-eq-lt-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "2",
+                "b_op": "<",
+                "b_ver": "3",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-eq-lt-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "2",
+                "b_op": "<",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-ge-lt-boundary-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": ">=",
+                "a_ver": "2",
+                "b_op": "<",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-le-gt-boundary-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "<=",
+                "a_ver": "2",
+                "b_op": ">",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-ge-le-boundary-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": ">=",
+                "a_ver": "2",
+                "b_op": "<=",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-lt-lt-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "<",
+                "a_ver": "2",
+                "b_op": "<",
+                "b_ver": "1",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-gt-gt-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": ">",
+                "a_ver": "2",
+                "b_op": ">",
+                "b_ver": "3",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-ne-eq-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "2",
+                "b_op": "==",
+                "b_ver": "1",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-ne-eq-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "2",
+                "b_op": "==",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-ne-lt-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "2",
+                "b_op": "<",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-ne-ne-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "2",
+                "b_op": "!=",
+                "b_ver": "2",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-dev-eq-eq-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "dev-foo-bar",
+                "b_op": "==",
+                "b_ver": "dev-foo-bar",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-dev-eq-ne-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "dev-foo-bar",
+                "b_op": "!=",
+                "b_ver": "dev-foo-xyz",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-dev-ne-ne-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "dev-foo-bar",
+                "b_op": "!=",
+                "b_ver": "dev-foo-xyz",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-num-eq-dev-ne-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "==",
+                "a_ver": "0.12",
+                "b_op": "!=",
+                "b_ver": "dev-foo",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-num-lt-dev-ne-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "<",
+                "a_ver": "0.12",
+                "b_op": "!=",
+                "b_ver": "dev-foo",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-num-ne-dev-eq-hit",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "0.12",
+                "b_op": "==",
+                "b_ver": "dev-foo",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "ms-num-ne-dev-lt-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "!=",
+                "a_ver": "0.12",
+                "b_op": "<",
+                "b_ver": "dev-foo",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-dev-lt-dev-lt-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "<",
+                "a_ver": "dev-foo",
+                "b_op": "<",
+                "b_ver": "dev-bar",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-dev-gt-num-ne-miss",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": ">",
+                "a_ver": "dev-foo",
+                "b_op": "!=",
+                "b_ver": "0.12",
+                "compare_branches": false
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "ms-dev-compare-branches",
+            "fn": "constraint.match_specific",
+            "args": {
+                "a_op": "<",
+                "a_ver": "1.26.0",
+                "b_op": "==",
+                "b_ver": "dev-foo",
+                "compare_branches": true
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-multi-conj-hit",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                },
+                "b": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.1"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-multi-conj-miss",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                },
+                "b": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.2"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "matches-multi-conj-vs-conj",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                },
+                "b": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">=",
+                            "version": "1.1"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "2.0"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-multi-conj-vs-disj-false",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                },
+                "b": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "2.0"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "matches-multi-disj-vs-conj-false",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "2.0"
+                        }
+                    ],
+                    "conjunctive": false
+                },
+                "b": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "matches-multi-disj-vs-disj-true",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": false
+                },
+                "b": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-match-all-single",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "match_all"
+                },
+                "b": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.1"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-single-match-all",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.1"
+                },
+                "b": {
+                    "kind": "match_all"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-match-none-single",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "match_none"
+                },
+                "b": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.1"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "matches-single-match-none",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "1.1"
+                },
+                "b": {
+                    "kind": "match_none"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "matches-match-all-match-none",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "match_all"
+                },
+                "b": {
+                    "kind": "match_none"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "matches-match-none-match-all",
+            "fn": "constraint.matches",
+            "args": {
+                "a": {
+                    "kind": "match_none"
+                },
+                "b": {
+                    "kind": "match_all"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "multi-new-conj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">=",
+                        "version": "7.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "8.0.0.0"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "[>= 7.0.0.0 < 8.0.0.0]",
+                    "pretty": "[>= 7.0.0.0 < 8.0.0.0]",
+                    "conjunctive": true,
+                    "disjunctive": false,
+                    "lower_bound": {
+                        "version": "7.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "8.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-disj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">=",
+                        "version": "7.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "8.0.0.0"
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "[>= 7.0.0.0 || < 8.0.0.0]",
+                    "pretty": "[>= 7.0.0.0 || < 8.0.0.0]",
+                    "conjunctive": false,
+                    "disjunctive": true,
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-gt-ge-conj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": ">=",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "[> 1.0.0.0 >= 1.0.0.0 > 1.0.0.0]",
+                    "pretty": "[> 1.0.0.0 >= 1.0.0.0 > 1.0.0.0]",
+                    "conjunctive": true,
+                    "disjunctive": false,
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": false
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-gt-ge-disj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": ">=",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "[> 1.0.0.0 || >= 1.0.0.0 || > 1.0.0.0]",
+                    "pretty": "[> 1.0.0.0 || >= 1.0.0.0 || > 1.0.0.0]",
+                    "conjunctive": false,
+                    "disjunctive": true,
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-lt-le-conj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<=",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "[< 1.0.0.0 <= 1.0.0.0 < 1.0.0.0]",
+                    "pretty": "[< 1.0.0.0 <= 1.0.0.0 < 1.0.0.0]",
+                    "conjunctive": true,
+                    "disjunctive": false,
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-lt-le-disj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<=",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "[< 1.0.0.0 || <= 1.0.0.0 || < 1.0.0.0]",
+                    "pretty": "[< 1.0.0.0 || <= 1.0.0.0 || < 1.0.0.0]",
+                    "conjunctive": false,
+                    "disjunctive": true,
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-lt-eq-disj",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.0.0.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "==",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "[< 1.0.0.0 || == 1.0.0.0]",
+                    "pretty": "[< 1.0.0.0 || == 1.0.0.0]",
+                    "conjunctive": false,
+                    "disjunctive": true,
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-pretty",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<",
+                        "version": "1.2"
+                    }
+                ],
+                "conjunctive": true,
+                "pretty": "custom"
+            },
+            "out": {
+                "ok": {
+                    "string": "[> 1.0 < 1.2]",
+                    "pretty": "custom",
+                    "conjunctive": true,
+                    "disjunctive": false,
+                    "lower_bound": {
+                        "version": "1.0",
+                        "inclusive": false
+                    },
+                    "upper_bound": {
+                        "version": "1.2",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-new-err-one",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">",
+                        "version": "1.0"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Must provide at least two constraints for a MultiConstraint. Use the regular Constraint class for one constraint only or MatchAllConstraint for none. You may use MultiConstraint::create() which optimizes and handles those cases automatically."
+                }
+            }
+        },
+        {
+            "id": "multi-new-err-empty",
+            "fn": "multi_constraint.new",
+            "args": {
+                "constraints": [],
+                "conjunctive": true
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Must provide at least two constraints for a MultiConstraint. Use the regular Constraint class for one constraint only or MatchAllConstraint for none. You may use MultiConstraint::create() which optimizes and handles those cases automatically."
+                }
+            }
+        },
+        {
+            "id": "multi-create-empty",
+            "fn": "multi_constraint.create",
+            "args": {
+                "constraints": [],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "kind": "match_all",
+                    "string": "*",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-create-single",
+            "fn": "multi_constraint.create",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": "==",
+                        "version": "1.0.0.0"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== 1.0.0.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-create-contiguous-merge",
+            "fn": "multi_constraint.create",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "multi",
+                        "constraints": [
+                            {
+                                "kind": "single",
+                                "op": ">=",
+                                "version": "1.0.0.0-dev"
+                            },
+                            {
+                                "kind": "single",
+                                "op": "<",
+                                "version": "2.0.0.0-dev"
+                            }
+                        ],
+                        "conjunctive": true
+                    },
+                    {
+                        "kind": "multi",
+                        "constraints": [
+                            {
+                                "kind": "single",
+                                "op": ">=",
+                                "version": "2.0.0.0-dev"
+                            },
+                            {
+                                "kind": "single",
+                                "op": "<",
+                                "version": "3.0.0.0-dev"
+                            }
+                        ],
+                        "conjunctive": true
+                    },
+                    {
+                        "kind": "multi",
+                        "constraints": [
+                            {
+                                "kind": "single",
+                                "op": ">=",
+                                "version": "3.0.0.0-dev"
+                            },
+                            {
+                                "kind": "single",
+                                "op": "<",
+                                "version": "4.0.0.0-dev"
+                            }
+                        ],
+                        "conjunctive": true
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.0.0.0-dev < 4.0.0.0-dev]",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "4.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-create-non-contiguous",
+            "fn": "multi_constraint.create",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "multi",
+                        "constraints": [
+                            {
+                                "kind": "single",
+                                "op": ">=",
+                                "version": "1.0.0.0-dev"
+                            },
+                            {
+                                "kind": "single",
+                                "op": "<",
+                                "version": "2.0.0.0-dev"
+                            }
+                        ],
+                        "conjunctive": true
+                    },
+                    {
+                        "kind": "multi",
+                        "constraints": [
+                            {
+                                "kind": "single",
+                                "op": ">=",
+                                "version": "3.0.0.0-dev"
+                            },
+                            {
+                                "kind": "single",
+                                "op": "<",
+                                "version": "4.0.0.0-dev"
+                            }
+                        ],
+                        "conjunctive": true
+                    }
+                ],
+                "conjunctive": false
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[[>= 1.0.0.0-dev < 2.0.0.0-dev] || [>= 3.0.0.0-dev < 4.0.0.0-dev]]",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "4.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "multi-create-with-match-all-conj",
+            "fn": "multi_constraint.create",
+            "args": {
+                "constraints": [
+                    {
+                        "kind": "single",
+                        "op": ">=",
+                        "version": "2.5.0.0-dev"
+                    },
+                    {
+                        "kind": "single",
+                        "op": "<=",
+                        "version": "3.0.0.0-dev"
+                    },
+                    {
+                        "kind": "match_all"
+                    }
+                ],
+                "conjunctive": true
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 2.5.0.0-dev <= 3.0.0.0-dev *]",
+                    "lower_bound": {
+                        "version": "2.5.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "3.0.0.0-dev",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "bound-info-zero",
+            "fn": "bound.info",
+            "args": {
+                "version": "0.0.0.0-dev",
+                "inclusive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "0.0.0.0-dev [inclusive]",
+                    "is_zero": true,
+                    "is_positive_infinity": false
+                }
+            }
+        },
+        {
+            "id": "bound-info-zero-excl",
+            "fn": "bound.info",
+            "args": {
+                "version": "0.0.0.0-dev",
+                "inclusive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "0.0.0.0-dev [exclusive]",
+                    "is_zero": false,
+                    "is_positive_infinity": false
+                }
+            }
+        },
+        {
+            "id": "bound-info-pos-inf",
+            "fn": "bound.info",
+            "args": {
+                "version": "9223372036854775807.0.0.0",
+                "inclusive": false
+            },
+            "out": {
+                "ok": {
+                    "string": "9223372036854775807.0.0.0 [exclusive]",
+                    "is_zero": false,
+                    "is_positive_infinity": true
+                }
+            }
+        },
+        {
+            "id": "bound-info-pos-inf-incl",
+            "fn": "bound.info",
+            "args": {
+                "version": "9223372036854775807.0.0.0",
+                "inclusive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "9223372036854775807.0.0.0 [inclusive]",
+                    "is_zero": false,
+                    "is_positive_infinity": false
+                }
+            }
+        },
+        {
+            "id": "bound-info-normal",
+            "fn": "bound.info",
+            "args": {
+                "version": "1.2.3.0",
+                "inclusive": true
+            },
+            "out": {
+                "ok": {
+                    "string": "1.2.3.0 [inclusive]",
+                    "is_zero": false,
+                    "is_positive_infinity": false
+                }
+            }
+        },
+        {
+            "id": "bound-cmp-same-gt",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "operator": ">"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "bound-cmp-ver-gt",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "2.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "operator": ">"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "bound-cmp-ver-lt",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "2.0.0.0",
+                    "inclusive": true
+                },
+                "operator": "<"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "bound-cmp-excl-gt-incl",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": false
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "operator": ">"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "bound-cmp-incl-gt-excl",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": false
+                },
+                "operator": ">"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "bound-cmp-incl-lt-excl",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": false
+                },
+                "operator": "<"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "bound-cmp-excl-lt-incl",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": false
+                },
+                "b": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "operator": "<"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "bound-cmp-invalid-op",
+            "fn": "bound.compare_to",
+            "args": {
+                "a": {
+                    "version": "1.0.0.0",
+                    "inclusive": true
+                },
+                "b": {
+                    "version": "2.0.0.0",
+                    "inclusive": true
+                },
+                "operator": "=="
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Does not support any other operator other than > or <."
+                }
+            }
+        },
+        {
+            "id": "cm-ge-hit",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": ">=",
+                    "version": "1"
+                },
+                "operator": "==",
+                "version": "2"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-ge-miss",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": ">=",
+                    "version": "2.11"
+                },
+                "operator": "==",
+                "version": "1.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cm-ge-gt",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": ">=",
+                    "version": "2"
+                },
+                "operator": ">",
+                "version": "1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-le-gt-boundary",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": "<=",
+                    "version": "2.0.0.0"
+                },
+                "operator": ">",
+                "version": "2.0.0.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cm-ge-lt-boundary",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": ">=",
+                    "version": "2.0.0.0"
+                },
+                "operator": "<",
+                "version": "2.0.0.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cm-dev-eq-hit",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "dev-main"
+                },
+                "operator": "==",
+                "version": "dev-main"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-dev-eq-miss",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": "==",
+                    "version": "dev-main"
+                },
+                "operator": "==",
+                "version": "dev-other"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cm-dev-ne-hit",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": "!=",
+                    "version": "dev-main"
+                },
+                "operator": "==",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-multi-or",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0 || ^2.0"
+                },
+                "operator": "==",
+                "version": "2.3.0.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-match-all",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "match_all"
+                },
+                "operator": "==",
+                "version": "dev-foo"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cm-match-none",
+            "fn": "compiling_matcher.match",
+            "args": {
+                "constraint": {
+                    "kind": "match_none"
+                },
+                "operator": "==",
+                "version": "1.0.0.0"
+            },
+            "out": {
+                "ok": false
+            }
+        }
+    ]
+}

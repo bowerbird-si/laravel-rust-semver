@@ -1,0 +1,571 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "composer/semver": "3.6.1"
+        }
+    },
+    "group": "semver",
+    "cases": [
+        {
+            "id": "satisfies-hyphen-true",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3",
+                "constraints": "1.0.0 - 2.0.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-hyphen-false",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.2.3",
+                "constraints": "1.0.0 - 2.0.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-caret-build-exact",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3",
+                "constraints": "^1.2.3+build"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-caret-build-minor",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.3.0",
+                "constraints": "^1.2.3+build"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-caret-build-upper-false",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.0.0",
+                "constraints": "^1.2.3+build"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-caret-build-lower-false",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.0",
+                "constraints": "^1.2.3+build"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-hyphen-build-alpha",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.4.3-alpha",
+                "constraints": "1.2.3+asdf - 2.4.3+asdf"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-gt-beta",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.3.0-beta",
+                "constraints": ">1.2"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-le-beta",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3-beta",
+                "constraints": "<=1.2.3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-caret-beta-true",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3-beta",
+                "constraints": "^1.2.3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-caret-2-alpha-false",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.0.0-alpha",
+                "constraints": "^1.2.3"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-lt-beta-false",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3-beta",
+                "constraints": "<1.2.3"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-star-v",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "v1.2.3",
+                "constraints": "*"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-tab-after-op",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "0.2.9",
+                "constraints": "<\t2.0.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-or-match",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.4",
+                "constraints": "0.1.20 || 1.2.4"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-or-miss",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3",
+                "constraints": "0.1.20 || 1.2.4"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-wildcard-match",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.1.3",
+                "constraints": "1.2.x || 2.x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-wildcard-miss",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "3.1.3",
+                "constraints": "1.2.x || 2.x"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-tilde-match",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "2.9.0",
+                "constraints": "~2.4"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-tilde-miss",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "3.0.0",
+                "constraints": "~2.4"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-tilde-beta-miss",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "0.5.4-alpha",
+                "constraints": "~v0.5.4-beta"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-caret-0-0-1-beta",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "0.0.1-beta",
+                "constraints": "^0.0.1-alpha"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-and-chain",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.2.3",
+                "constraints": "~1.2.1 >=1.2.3 1.2.3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "satisfies-not-equal-conjunctive",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.0.1",
+                "constraints": "~0.1 || ~1.0 !=1.0.1"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "satisfies-err-bad-version",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "not-a-version",
+                "constraints": "^1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"not-a-version\""
+                }
+            }
+        },
+        {
+            "id": "satisfies-err-bad-constraint",
+            "fn": "semver.satisfies",
+            "args": {
+                "version": "1.0.0",
+                "constraints": "^"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint ^: Invalid version string \"^\""
+                }
+            }
+        },
+        {
+            "id": "satisfied-by-tilde",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [
+                    "1.0",
+                    "1.2",
+                    "1.9999.9999",
+                    "2.0",
+                    "2.1",
+                    "0.9999.9999"
+                ],
+                "constraints": "~1.0"
+            },
+            "out": {
+                "ok": [
+                    "1.0",
+                    "1.2",
+                    "1.9999.9999"
+                ]
+            }
+        },
+        {
+            "id": "satisfied-by-or-range",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [
+                    "1.0",
+                    "1.1",
+                    "2.9999.9999",
+                    "3.0",
+                    "3.1",
+                    "3.9999.9999",
+                    "4.0",
+                    "4.1"
+                ],
+                "constraints": ">1.0 <3.0 || >=4.0"
+            },
+            "out": {
+                "ok": [
+                    "1.1",
+                    "2.9999.9999",
+                    "4.0",
+                    "4.1"
+                ]
+            }
+        },
+        {
+            "id": "satisfied-by-caret-zero",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [
+                    "0.1.1",
+                    "0.1.9999",
+                    "0.2.0",
+                    "0.2.1",
+                    "0.3.0"
+                ],
+                "constraints": "^0.2.0"
+            },
+            "out": {
+                "ok": [
+                    "0.2.0",
+                    "0.2.1"
+                ]
+            }
+        },
+        {
+            "id": "satisfied-by-empty",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [],
+                "constraints": "^1.0"
+            },
+            "out": {
+                "ok": []
+            }
+        },
+        {
+            "id": "sort-mixed",
+            "fn": "semver.sort",
+            "args": {
+                "versions": [
+                    "1.0",
+                    "0.1",
+                    "0.1",
+                    "3.2.1",
+                    "2.4.0-alpha",
+                    "2.4.0"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "0.1",
+                    "0.1",
+                    "1.0",
+                    "2.4.0-alpha",
+                    "2.4.0",
+                    "3.2.1"
+                ]
+            }
+        },
+        {
+            "id": "rsort-mixed",
+            "fn": "semver.rsort",
+            "args": {
+                "versions": [
+                    "1.0",
+                    "0.1",
+                    "0.1",
+                    "3.2.1",
+                    "2.4.0-alpha",
+                    "2.4.0"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "3.2.1",
+                    "2.4.0",
+                    "2.4.0-alpha",
+                    "1.0",
+                    "0.1",
+                    "0.1"
+                ]
+            }
+        },
+        {
+            "id": "sort-branches",
+            "fn": "semver.sort",
+            "args": {
+                "versions": [
+                    "dev-foo",
+                    "dev-master",
+                    "1.0",
+                    "50.2"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "dev-foo",
+                    "1.0",
+                    "50.2",
+                    "dev-master"
+                ]
+            }
+        },
+        {
+            "id": "rsort-branches",
+            "fn": "semver.rsort",
+            "args": {
+                "versions": [
+                    "dev-foo",
+                    "dev-master",
+                    "1.0",
+                    "50.2"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "dev-master",
+                    "50.2",
+                    "1.0",
+                    "dev-foo"
+                ]
+            }
+        },
+        {
+            "id": "sort-stabilities",
+            "fn": "semver.sort",
+            "args": {
+                "versions": [
+                    "1.0.0",
+                    "1.0.0-RC1",
+                    "1.0.0-beta2",
+                    "1.0.0-alpha1",
+                    "1.0.0-dev",
+                    "1.0.0-pl1"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "1.0.0-dev",
+                    "1.0.0-alpha1",
+                    "1.0.0-beta2",
+                    "1.0.0-RC1",
+                    "1.0.0",
+                    "1.0.0-pl1"
+                ]
+            }
+        },
+        {
+            "id": "rsort-stabilities",
+            "fn": "semver.rsort",
+            "args": {
+                "versions": [
+                    "1.0.0",
+                    "1.0.0-RC1",
+                    "1.0.0-beta2",
+                    "1.0.0-alpha1",
+                    "1.0.0-dev",
+                    "1.0.0-pl1"
+                ]
+            },
+            "out": {
+                "ok": [
+                    "1.0.0-pl1",
+                    "1.0.0",
+                    "1.0.0-RC1",
+                    "1.0.0-beta2",
+                    "1.0.0-alpha1",
+                    "1.0.0-dev"
+                ]
+            }
+        },
+        {
+            "id": "sort-empty",
+            "fn": "semver.sort",
+            "args": {
+                "versions": []
+            },
+            "out": {
+                "ok": []
+            }
+        },
+        {
+            "id": "rsort-empty",
+            "fn": "semver.rsort",
+            "args": {
+                "versions": []
+            },
+            "out": {
+                "ok": []
+            }
+        },
+        {
+            "id": "sort-invalid-err",
+            "fn": "semver.sort",
+            "args": {
+                "versions": [
+                    "1.0.0",
+                    "not-a-version"
+                ]
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"not-a-version\""
+                }
+            }
+        },
+        {
+            "id": "rsort-invalid-err",
+            "fn": "semver.rsort",
+            "args": {
+                "versions": [
+                    "1.0.0",
+                    "not-a-version"
+                ]
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"not-a-version\""
+                }
+            }
+        }
+    ]
+}

@@ -11,8 +11,8 @@ url = "https://github.com/composer/semver"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "composer/semver" = "3.6.1"
@@ -23,19 +23,473 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 542
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# VersionParser
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of composer/semver"
-status = "planned"
+id = "version_parser.parse_stability"
+upstream = "VersionParser::parseStability($version)"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#parse-stability-semver",
+  "conformance/fixtures/version_parser.json#parse-stability-branch-x-dev-ref",
+  "conformance/fixtures/version_parser.json#parse-stability-alpha-build-meta",
+]
+
+[[ability]]
+id = "version_parser.normalize_stability"
+upstream = "VersionParser::normalizeStability($stability)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#normalize-stability-rc-lower",
+  "conformance/fixtures/version_parser.json#normalize-stability-beta-mixed",
+  "conformance/fixtures/version_parser.json#normalize-stability-invalid",
+]
+
+[[ability]]
+id = "version_parser.is_valid"
+upstream = "VersionParser::isValid($version)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#is-valid-semver",
+  "conformance/fixtures/version_parser.json#is-valid-five-part-false",
+]
+
+[[ability]]
+id = "version_parser.normalize"
+upstream = "VersionParser::normalize($version, $fullVersion = null)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#normalize-three-part",
+  "conformance/fixtures/version_parser.json#normalize-calver-yyyymmdd",
+  "conformance/fixtures/version_parser.json#normalize-stable-upper-quirk",
+  "conformance/fixtures/version_parser.json#normalize-err-bad-alias-caret",
+]
+
+[[ability]]
+id = "version_parser.normalize_branch"
+upstream = "VersionParser::normalizeBranch($name)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#normalize-branch-v-x",
+  "conformance/fixtures/version_parser.json#normalize-branch-feature",
+]
+
+[[ability]]
+id = "version_parser.normalize_default_branch"
+upstream = "VersionParser::normalizeDefaultBranch($name)"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#normalize-default-branch-master",
+  "conformance/fixtures/version_parser.json#normalize-default-branch-other",
+]
+
+[[ability]]
+id = "version_parser.parse_numeric_alias_prefix"
+upstream = "VersionParser::parseNumericAliasPrefix($branch)"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#numeric-alias-1-2-x-dev",
+  "conformance/fixtures/version_parser.json#numeric-alias-dev-master",
+]
+
+[[ability]]
+id = "version_parser.parse_constraints"
+upstream = "VersionParser::parseConstraints($constraints)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
+  "conformance/fixtures/version_parser.json#parse-c-caret-1-2-3",
+  "conformance/fixtures/version_parser.json#parse-c-tilde-1-2",
+  "conformance/fixtures/version_parser.json#parse-c-hyphen-beta-partial",
+  "conformance/fixtures/version_parser.json#parse-c-or-contiguous-collapse",
+  "conformance/fixtures/version_parser.json#parse-c-err-ruby-tilde-gt",
+]
+
+# ---------------------------------------------------------------------------
+# Semver
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "semver.satisfies"
+upstream = "Semver::satisfies($version, $constraints)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
+  "conformance/fixtures/semver.json#satisfies-hyphen-true",
+  "conformance/fixtures/semver.json#satisfies-caret-beta-true",
+  "conformance/fixtures/semver.json#satisfies-not-equal-conjunctive",
+]
+
+[[ability]]
+id = "semver.satisfied_by"
+upstream = "Semver::satisfiedBy($versions, $constraints)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
+  "conformance/fixtures/semver.json#satisfied-by-tilde",
+  "conformance/fixtures/semver.json#satisfied-by-or-range",
+]
+
+[[ability]]
+id = "semver.sort"
+upstream = "Semver::sort($versions)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
+  "conformance/fixtures/semver.json#sort-mixed",
+  "conformance/fixtures/semver.json#sort-branches",
+  "conformance/fixtures/semver.json#sort-stabilities",
+]
+
+[[ability]]
+id = "semver.rsort"
+upstream = "Semver::rsort($versions)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
+  "conformance/fixtures/semver.json#rsort-mixed",
+  "conformance/fixtures/semver.json#rsort-branches",
+]
+
+# ---------------------------------------------------------------------------
+# Comparator
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "comparator.greater_than"
+upstream = "Comparator::greaterThan($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-gt-true",
+  "conformance/fixtures/comparator.json#cmp-gt-num-vs-dev",
+]
+
+[[ability]]
+id = "comparator.greater_than_or_equal_to"
+upstream = "Comparator::greaterThanOrEqualTo($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-ge-eq",
+  "conformance/fixtures/comparator.json#cmp-ge-lt",
+]
+
+[[ability]]
+id = "comparator.less_than"
+upstream = "Comparator::lessThan($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-lt-vs-dev",
+  "conformance/fixtures/comparator.json#cmp-lt-dev-vs-num",
+]
+
+[[ability]]
+id = "comparator.less_than_or_equal_to"
+upstream = "Comparator::lessThanOrEqualTo($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-le-eq",
+  "conformance/fixtures/comparator.json#cmp-le-lt",
+]
+
+[[ability]]
+id = "comparator.equal_to"
+upstream = "Comparator::equalTo($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-eq-true",
+  "conformance/fixtures/comparator.json#cmp-eq-dev-same",
+]
+
+[[ability]]
+id = "comparator.not_equal_to"
+upstream = "Comparator::notEqualTo($version1, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-ne-true",
+  "conformance/fixtures/comparator.json#cmp-ne-dev-diff",
+]
+
+[[ability]]
+id = "comparator.compare"
+upstream = "Comparator::compare($version1, $operator, $version2)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::comparator_conformance",
+  "conformance/fixtures/comparator.json#cmp-op-beta-lt",
+  "conformance/fixtures/comparator.json#cmp-op-patch-gt-stable",
+  "conformance/fixtures/comparator.json#cmp-op-invalid",
+]
+
+# ---------------------------------------------------------------------------
+# Constraint / MultiConstraint / MatchAll / MatchNone / Bound
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "constraint.new"
+upstream = "Constraint::__construct(), getOperator(), getVersion(), getSupportedOperators(), getOperatorConstant(), __toString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::operator_and_stability_from_str_and_constants",
+  "conformance/fixtures/constraints.json#constraint-new-eq-alt",
+  "conformance/fixtures/constraints.json#constraint-new-invalid-op",
+]
+
+[[ability]]
+id = "constraint.matches"
+upstream = "Constraint::matches($provider), matchSpecific($provider, $compareBranches = false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#ms-ge-lt-boundary-miss",
+  "conformance/fixtures/constraints.json#ms-dev-eq-ne-hit",
+  "conformance/fixtures/constraints.json#ms-num-ne-dev-lt-miss",
+]
+
+[[ability]]
+id = "constraint.version_compare"
+upstream = "Constraint::versionCompare($a, $b, $operator, $compareBranches = false)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#vc-patch-eq-pl",
+  "conformance/fixtures/constraints.json#vc-branch-lt-cb",
+  "conformance/fixtures/constraints.json#vc-invalid-op",
+]
+
+[[ability]]
+id = "constraint.bounds"
+upstream = "Constraint::getLowerBound(), getUpperBound()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#constraint-new-lt",
+  "conformance/fixtures/constraints.json#constraint-new-ge",
+  "conformance/fixtures/constraints.json#constraint-new-dev",
+]
+
+[[ability]]
+id = "constraint.pretty_string"
+upstream = "ConstraintInterface::setPrettyString($prettyString), getPrettyString()"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::match_all_and_match_none_constraints",
+  "conformance/fixtures/constraints.json#constraint-new-pretty",
+  "conformance/fixtures/constraints.json#multi-new-pretty",
+]
+
+[[ability]]
+id = "multi_constraint.new"
+upstream = "MultiConstraint::__construct(), getConstraints(), isConjunctive(), isDisjunctive(), __toString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#multi-new-conj",
+  "conformance/fixtures/constraints.json#multi-new-err-one",
+]
+
+[[ability]]
+id = "multi_constraint.create"
+upstream = "MultiConstraint::create($constraints, $conjunctive = true)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#multi-create-empty",
+  "conformance/fixtures/constraints.json#multi-create-contiguous-merge",
+]
+
+[[ability]]
+id = "multi_constraint.matches"
+upstream = "MultiConstraint::matches($provider)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#matches-multi-conj-hit",
+  "conformance/fixtures/constraints.json#matches-multi-conj-vs-disj-false",
+]
+
+[[ability]]
+id = "multi_constraint.bounds"
+upstream = "MultiConstraint::getLowerBound(), getUpperBound()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#multi-new-gt-ge-conj",
+  "conformance/fixtures/constraints.json#multi-new-lt-eq-disj",
+]
+
+[[ability]]
+id = "match_all_constraint"
+upstream = "MatchAllConstraint::matches(), getLowerBound(), getUpperBound(), __toString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::match_all_and_match_none_constraints",
+  "conformance/fixtures/constraints.json#matches-match-all-single",
+]
+
+[[ability]]
+id = "match_none_constraint"
+upstream = "MatchNoneConstraint::matches(), getLowerBound(), getUpperBound(), __toString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::match_all_and_match_none_constraints",
+  "conformance/fixtures/constraints.json#matches-match-none-single",
+]
+
+[[ability]]
+id = "bound"
+upstream = "Bound::__construct(), getVersion(), isInclusive(), isZero(), isPositiveInfinity(), compareTo(), zero(), positiveInfinity(), __toString()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "conformance/fixtures/constraints.json#bound-info-zero",
+  "conformance/fixtures/constraints.json#bound-info-pos-inf",
+  "conformance/fixtures/constraints.json#bound-cmp-excl-gt-incl",
+  "conformance/fixtures/constraints.json#bound-cmp-invalid-op",
+]
+
+# ---------------------------------------------------------------------------
+# Interval / Intervals / CompilingMatcher
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "interval"
+upstream = "Interval::__construct(), getStart(), getEnd(), fromZero(), untilPositiveInfinity(), any(), anyDev(), noDev()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::interval_constructors_and_helpers",
+  "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
+]
+
+[[ability]]
+id = "intervals.get"
+upstream = "Intervals::get($constraint)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
+  "conformance/fixtures/intervals.json#iv-get-sorted",
+  "conformance/fixtures/intervals.json#iv-get-consecutive-merge",
+  "conformance/fixtures/intervals.json#iv-get-nested-disj-conj",
+]
+
+[[ability]]
+id = "intervals.compact_constraint"
+upstream = "Intervals::compactConstraint($constraint)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::compact_preserves_matched_set_including_dev",
+  "conformance/fixtures/intervals.json#compact-whole-line-minus-two-named-dev",
+  "conformance/fixtures/intervals.json#compact-conj-complex-ne",
+]
+
+[[ability]]
+id = "intervals.is_subset_of"
+upstream = "Intervals::isSubsetOf($candidate, $constraint)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
+  "conformance/fixtures/intervals.json#subset-star-ne-or-eq",
+  "conformance/fixtures/intervals.json#subset-star-not-nodev",
+  "conformance/fixtures/intervals.json#subset-match-none-in-all",
+]
+
+[[ability]]
+id = "intervals.have_intersections"
+upstream = "Intervals::haveIntersections($a, $b)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
+  "conformance/fixtures/intervals.json#intersect-overlap-true",
+  "conformance/fixtures/intervals.json#intersect-conj-disj-false",
+]
+
+[[ability]]
+id = "intervals.clear"
+upstream = "Intervals::clear()"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::intervals_and_compiling_matcher_clear_are_safe",
+]
+
+[[ability]]
+id = "compiling_matcher.match"
+upstream = "CompilingMatcher::match($constraint, $operator, $version), clear()"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::intervals_and_compiling_matcher_clear_are_safe",
+  "conformance/fixtures/constraints.json#cm-ge-hit",
+  "conformance/fixtures/constraints.json#cm-le-gt-boundary",
+  "conformance/fixtures/constraints.json#cm-multi-or",
+]
+
+[[ability]]
+id = "constraint.compile"
+upstream = "ConstraintInterface::compile($otherOperator)"
+status = "diverged"
+reason = "PHP emits a PHP expression string for eval() optimization; Rust evaluates constraints directly in compiled native code via CompilingMatcher::match_constraint without runtime code generation."
+core = false

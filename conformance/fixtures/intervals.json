@@ -1,0 +1,1556 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "composer/semver": "3.6.1"
+        }
+    },
+    "group": "intervals",
+    "cases": [
+        {
+            "id": "iv-get-caret",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.0.0.0-dev",
+                            "end": "< 2.0.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-gt",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "> 1.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": "> 1.0.0.0",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-sorted",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "1.3.4 || 1.2.3 || >2.3,<2.5 || <1,>=0.9"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.9.0.0-dev",
+                            "end": "< 1.0.0.0-dev"
+                        },
+                        {
+                            "start": ">= 1.2.3.0",
+                            "end": "<= 1.2.3.0"
+                        },
+                        {
+                            "start": ">= 1.3.4.0",
+                            "end": "<= 1.3.4.0"
+                        },
+                        {
+                            "start": "> 2.3.0.0",
+                            "end": "< 2.5.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-consecutive-merge",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^4.0 || ^1.0 || ^3.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.0.0.0-dev",
+                            "end": "< 2.0.0.0-dev"
+                        },
+                        {
+                            "start": ">= 3.0.0.0-dev",
+                            "end": "< 5.0.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-consecutive-open-end",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^4.0 || >= 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 4.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-consecutive-open-start",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": ">= 5,< 6 || < 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 6.0.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-all-nodev",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": ">= 5 || < 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-overlap-merge",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^4.0 || ^1.1 || ^3.0 || ^1.2"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.1.0.0-dev",
+                            "end": "< 2.0.0.0-dev"
+                        },
+                        {
+                            "start": ">= 3.0.0.0-dev",
+                            "end": "< 5.0.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-hyphen-overlap",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "1.2 - 1.4 || 1.0 - 1.3"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.0.0.0-dev",
+                            "end": "< 1.5.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-conflict-empty",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0, ^2.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-eq-ne-conflict",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "== 1.0, != 1.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-num-branch-conflict",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "> 1.0, dev-master"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-ne-branch-with-num",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= dev-master, != dev-foo, > 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": "> 5.0.0.0",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-ne-num-with-gt",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= 6, > 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": "> 5.0.0.0",
+                            "end": "< 6.0.0.0"
+                        },
+                        {
+                            "start": "> 6.0.0.0",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-disj-branch-kept",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= dev-master, != dev-foo || > 5"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [
+                            "dev-master",
+                            "dev-foo"
+                        ],
+                        "exclude": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-dedup-branches",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= dev-master, != dev-master, != dev-foo"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [
+                            "dev-master",
+                            "dev-foo"
+                        ],
+                        "exclude": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-drop-branch-disj",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= dev-master, != dev-foo || != dev-foo"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [
+                            "dev-foo"
+                        ],
+                        "exclude": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-intersect-multi",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0, ^1.2, 1.4 - 1.8, 1.5 - 1.6, 1.5 - 2"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.5.0.0-dev",
+                            "end": "< 1.7.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-nested-disj-conj",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0 - 1.2 || ^1.5"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "1.8 - 1.9 || ^1.12"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 1.8.0.0-dev",
+                            "end": "< 1.10.0.0-dev"
+                        },
+                        {
+                            "start": ">= 1.12.0.0-dev",
+                            "end": "< 2.0.0.0-dev"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-lt-zero-empty",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "< 0.0.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-match-all",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "match_all"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [
+                        {
+                            "start": ">= 0.0.0.0-dev",
+                            "end": "< 9223372036854775807.0.0.0"
+                        }
+                    ],
+                    "branches": {
+                        "names": [],
+                        "exclude": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "iv-get-match-none",
+            "fn": "intervals.get",
+            "args": {
+                "constraint": {
+                    "kind": "match_none"
+                }
+            },
+            "out": {
+                "ok": {
+                    "numeric": [],
+                    "branches": {
+                        "names": [],
+                        "exclude": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "compact-disj-multi",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0 - 1.2 || ^1.5"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "1.8 - 1.9 || ^1.12"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[[>= 1.0.0.0-dev < 1.3.0.0-dev] || [>= 1.5.0.0-dev < 2.0.0.0-dev]]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-multi",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0 - 1.2 || ^1.5"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "1.8 - 1.9 || ^1.12"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[[>= 1.8.0.0-dev < 1.10.0.0-dev] || [>= 1.12.0.0-dev < 2.0.0.0-dev]]"
+                }
+            }
+        },
+        {
+            "id": "compact-dev-disj",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.8 - 1.9 || ^1.12"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "dev-master"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "dev-foo"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[[>= 1.8.0.0-dev < 1.10.0.0-dev] || [>= 1.12.0.0-dev < 2.0.0.0-dev] || == dev-master || == dev-foo]"
+                }
+            }
+        },
+        {
+            "id": "compact-dev-conj-none",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.8 - 1.9 || ^1.12"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "dev-master"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "dev-foo"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "match_none",
+                    "string": "[]"
+                }
+            }
+        },
+        {
+            "id": "compact-conflict-none",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "2.0"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "match_none",
+                    "string": "[]"
+                }
+            }
+        },
+        {
+            "id": "compact-disj-two-eq",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "2.0"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== 1.0.0.0 || == 2.0.0.0]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-two-ne",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.2"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.6"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[!= 1.2.0.0 != 1.6.0.0]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-ne-gt",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 2.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "> 1.5"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[> 1.5.0.0 != 2.0.0.0]"
+                }
+            }
+        },
+        {
+            "id": "compact-disj-same-ne",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.0"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "!= 1.0.0.0"
+                }
+            }
+        },
+        {
+            "id": "compact-disj-complex-all",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-foo"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "1.0.5.*"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "match_all",
+                    "string": "*"
+                }
+            }
+        },
+        {
+            "id": "compact-whole-line-minus-one-nodev",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "> 1.0.0 != 2.0.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "< 1.9.0"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[< 2.0.0.0 || > 2.0.0.0]"
+                }
+            }
+        },
+        {
+            "id": "compact-whole-line-minus-two-nodev",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "> 1.0.0 != 2.0.0 != 3.0.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "< 1.5"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[< 2.0.0.0 || [> 2.0.0.0 < 3.0.0.0] || > 3.0.0.0]"
+                }
+            }
+        },
+        {
+            "id": "compact-whole-line-minus-two-named-dev",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "> 1.0.0 != 2.0.0 != 3.0.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "< 1.5"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "dev-bar"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[< 2.0.0.0 || [> 2.0.0.0 < 3.0.0.0] || > 3.0.0.0 || == dev-bar]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-complex-ne",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.2"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-foo"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-bar"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "1.*"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.0.0.0-dev != 1.2.0.0 < 2.0.0.0-dev]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-ne-and-dev-ne",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.2"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-foo"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-bar"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[!= 1.2.0.0 != dev-foo != dev-bar]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-ne-and-dev-eq",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.2"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "== dev-foo"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-bar"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-foo"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-dev-nes-with-gt",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-master"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= dev-foo"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "> 5"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "> 5.0.0.0"
+                }
+            }
+        },
+        {
+            "id": "compact-disj-ne-bounded-and-range",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 3, <5"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": ">=6, <9"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[[!= 3.0.0.0 < 5.0.0.0-dev] || [>= 6.0.0.0-dev < 9.0.0.0-dev]]"
+                }
+            }
+        },
+        {
+            "id": "compact-conj-num-ne-and-dev-or",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 1.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "!= 2.0"
+                        },
+                        {
+                            "kind": "parsed",
+                            "expr": "==dev-foo || ==dev-bar"
+                        }
+                    ],
+                    "conjunctive": true
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== dev-foo || == dev-bar]"
+                }
+            }
+        },
+        {
+            "id": "compact-single-passthrough",
+            "fn": "intervals.compact_constraint",
+            "args": {
+                "constraint": {
+                    "kind": "single",
+                    "op": ">=",
+                    "version": "1.0.0.0"
+                }
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": ">= 1.0.0.0"
+                }
+            }
+        },
+        {
+            "id": "subset-star-star",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "*"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "*"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-star-ne-or-eq",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "*"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= 1 || == 1"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-caret-in-or",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "^1.2"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0 || ^2.0"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-ne-order-independent",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "!= 3.0, != 2.0"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= 2.0, != 3.0"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-gt-in-ge",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": ">3"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": ">=3"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-dev-ne-dedup",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "!= dev-foo, != dev-foo, != dev-bar"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "!= dev-foo"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-empty-lt-zero",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "< 0.0.0"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-wild-in-hyphen-or",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "1.5.*"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "1.3 - 1.6 || 1.8 - 1.9"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-or-branch",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "^2.0 || dev-foo"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "> 1.0 || dev-foo || dev-bar"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-star-not-nodev",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "*"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": ">= 1 || < 1"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-ne-not-nodev",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "!= 3.0.0"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "> 3.0.0 || < 3.0.0-stable"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-ge-not-gt",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": ">=3"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": ">3"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-le-not-lt",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "<=3"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "<3"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-caret-missing-excluded",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "^2.1"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^2.0, !=2.1.3"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-match-none-in-all",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "match_none"
+                },
+                "constraint": {
+                    "kind": "match_all"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "subset-match-all-not-in-none",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "match_all"
+                },
+                "constraint": {
+                    "kind": "match_none"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-match-none-not-in-caret",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "match_none"
+                },
+                "constraint": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "subset-caret-not-in-match-none",
+            "fn": "intervals.is_subset_of",
+            "args": {
+                "candidate": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                },
+                "constraint": {
+                    "kind": "match_none"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "intersect-overlap-true",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "^1.5"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "intersect-disjoint-false",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "^2.0"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "intersect-conj-disj-false",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.2"
+                        }
+                    ],
+                    "conjunctive": true
+                },
+                "b": {
+                    "kind": "multi",
+                    "constraints": [
+                        {
+                            "kind": "single",
+                            "op": "<",
+                            "version": "1.0"
+                        },
+                        {
+                            "kind": "single",
+                            "op": ">",
+                            "version": "2.0"
+                        }
+                    ],
+                    "conjunctive": false
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "intersect-match-all-true",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "match_all"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "intersect-match-none-false",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "match_none"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "intersect-dev-true",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "parsed",
+                    "expr": "dev-foo"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "!= 1.0"
+                }
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "intersect-dev-false",
+            "fn": "intervals.have_intersections",
+            "args": {
+                "a": {
+                    "kind": "parsed",
+                    "expr": "dev-foo"
+                },
+                "b": {
+                    "kind": "parsed",
+                    "expr": "^1.0"
+                }
+            },
+            "out": {
+                "ok": false
+            }
+        }
+    ]
+}

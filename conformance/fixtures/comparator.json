@@ -1,0 +1,387 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "composer/semver": "3.6.1"
+        }
+    },
+    "group": "comparator",
+    "cases": [
+        {
+            "id": "cmp-gt-true",
+            "fn": "comparator.greater_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-gt-eq",
+            "fn": "comparator.greater_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-gt-false",
+            "fn": "comparator.greater_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-gt-num-vs-dev",
+            "fn": "comparator.greater_than",
+            "args": {
+                "version1": "1.26.0",
+                "version2": "dev-foo"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-gt-dev-vs-dev",
+            "fn": "comparator.greater_than",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "dev-master"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-ge-gt",
+            "fn": "comparator.greater_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-ge-eq",
+            "fn": "comparator.greater_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-ge-lt",
+            "fn": "comparator.greater_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-lt-gt",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-lt-eq",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-lt-lt",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-lt-vs-dev",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "1.0.0",
+                "version2": "1.2-dev"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-lt-dev-vs-num",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-lt-dev-vs-dev",
+            "fn": "comparator.less_than",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "dev-bar"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-le-gt",
+            "fn": "comparator.less_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-le-eq",
+            "fn": "comparator.less_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-le-lt",
+            "fn": "comparator.less_than_or_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-eq-false",
+            "fn": "comparator.equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-eq-true",
+            "fn": "comparator.equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-eq-dev-vs-num",
+            "fn": "comparator.equal_to",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "1.26.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-eq-dev-same",
+            "fn": "comparator.equal_to",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "dev-foo"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-eq-dev-diff",
+            "fn": "comparator.equal_to",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "dev-bar"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-ne-true",
+            "fn": "comparator.not_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-ne-false",
+            "fn": "comparator.not_equal_to",
+            "args": {
+                "version1": "1.25.0",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-ne-dev-diff",
+            "fn": "comparator.not_equal_to",
+            "args": {
+                "version1": "dev-foo",
+                "version2": "dev-bar"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-beta-lt",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0-beta2.1",
+                "operator": "<",
+                "version2": "1.25.0-b.3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-b-lt-beta",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0-b2.1",
+                "operator": "<",
+                "version2": "1.25.0beta.3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-b-lt-rc",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0-b-2.1",
+                "operator": "<",
+                "version2": "1.25.0-rc"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-beta-eq-b",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0-beta2.1",
+                "operator": "==",
+                "version2": "1.25.0-b.2.1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-eq-single",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0",
+                "operator": "=",
+                "version2": "1.25.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-ne-angle",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.25.0",
+                "operator": "<>",
+                "version2": "1.24.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-patch-gt-stable",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0.0.0-patch1",
+                "operator": ">",
+                "version2": "1.0.0.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-op-invalid",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0.0",
+                "operator": "!==",
+                "version2": "1.0.0"
+            },
+            "out": {
+                "err": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid operator \"!==\" given, expected one of: =, ==, <, <=, >, >=, <>, !="
+                }
+            }
+        }
+    ]
+}
