@@ -5,7 +5,7 @@ Install `laravel-rust-semver` or `laravel-rust-semver-core`, normalize versions,
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.3 if you use the Laravel adapter crate (`laravel-rust-semver`).
+- `laravel-rust` 0.4 if you use the Laravel adapter crate (`laravel-rust-semver`).
 
 ## Installation
 

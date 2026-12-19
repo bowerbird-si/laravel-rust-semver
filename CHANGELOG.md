@@ -13,7 +13,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   `MultiConstraint`, `MatchAllConstraint`, `MatchNoneConstraint`, `Bound`, `Interval`, `Intervals`
   (`get`, `compact_constraint`, `is_subset_of`, `have_intersections`, `clear`), and
   `CompilingMatcher`.
-- Laravel for Rust 0.3 adapter crate `laravel-rust-semver` with `SemverRule`,
+- Laravel for Rust 0.4 adapter crate `laravel-rust-semver` with `SemverRule`,
   `SemverConstraintRule`, `SemverConfig`, and `SemverServiceProvider`.
 - 576 PHP 8.5 / `composer/semver` 3.6.1 conformance fixtures covering all 39 abilities (100%
   coverage, 0 divergences).
