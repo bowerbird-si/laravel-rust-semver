@@ -2,7 +2,7 @@
 
 Rust port of composer/semver: semantic version parsing, constraints, comparison, sorting and intervals.
 
-This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/63894dadada265804e8eafbf568500f4962ae773/STANDARDS.md)
+This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/62b7940cd78680f24d5d96e5f58a3fd860b00ba8/STANDARDS.md)
 at the kit commit pinned in `kit.toml`. The skills in `.agents/skills/` teach the workflows; read the
 matching one before you start:
 
