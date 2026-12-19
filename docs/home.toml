@@ -1,6 +1,6 @@
 tagline = "Rust port of composer/semver: semantic version parsing, constraints, comparison, sorting and intervals."
-lead = "Normalizes Composer semantic and calendar versions, parses caret, tilde, wildcard, hyphen, AND/OR, stability and dev-branch constraints, sorts and compares versions, and computes interval compaction and subsets. Verified against 576 PHP-generated fixtures."
-install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-semver laravel-rust-semver"
+lead = "Normalizes Composer semantic and calendar versions, parses caret, tilde, wildcard, hyphen, AND/OR, stability and dev-branch constraints, sorts and compares versions, and computes interval compaction and subsets. Verified against 807 PHP-generated fixtures."
+install = "cargo add laravel-rust-semver"
 
 [[feature]]
 title = "Full Composer version normalization"

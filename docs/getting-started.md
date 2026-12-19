@@ -9,23 +9,23 @@ Install `laravel-rust-semver` or `laravel-rust-semver-core`, normalize versions,
 
 ## Installation
 
-Add the Laravel adapter from Git while the package is pre-release:
+Add the Laravel adapter:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-semver laravel-rust-semver
+cargo add laravel-rust-semver
 ```
 
 Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-semver = { git = "https://github.com/bowerbird-si/laravel-rust-semver" }
+laravel-rust-semver = "0.1"
 ```
 
 If your project does not use Laravel for Rust, depend on the framework-free core crate instead:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-semver laravel-rust-semver-core
+cargo add laravel-rust-semver-core
 ```
 
 ## Parse, match, and sort versions

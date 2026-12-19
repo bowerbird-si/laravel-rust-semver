@@ -1,7 +1,7 @@
 # laravel-rust-semver
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-semver/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-semver/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/semver/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20807%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-semver/blob/main/crates/laravel-rust-semver/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-semver/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-semver/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-semver?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-semver) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-semver?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-semver) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20807%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-semver/blob/main/crates/laravel-rust-semver/src/lib.rs)
 <!-- /kit:badges -->
 
 Rust port of [`composer/semver`](https://github.com/composer/semver): semantic version parsing, constraints, comparison, sorting and intervals.
@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-semver = { git = "https://github.com/bowerbird-si/laravel-rust-semver" }
+laravel-rust-semver = "0.1"
 ```
 
 ```rust
@@ -70,7 +70,7 @@ Add `laravel-rust-semver` for the Laravel for Rust validation rules (`SemverRule
 
 ```toml
 [dependencies]
-laravel-rust-semver = { git = "https://github.com/bowerbird-si/laravel-rust-semver" }
+laravel-rust-semver = "0.1"
 ```
 
 See the [guide](https://oss.bowerbird.si/semver/docs/) for setup, constraint syntax, cookbook recipes, PHP migration notes, and troubleshooting.
