@@ -23,12 +23,12 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 576
+count = 807
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-15
+verified = 2026-12-19
 
 # ---------------------------------------------------------------------------
 # VersionParser
@@ -44,6 +44,9 @@ tests = [
   "conformance/fixtures/version_parser.json#parse-stability-semver",
   "conformance/fixtures/version_parser.json#parse-stability-branch-x-dev-ref",
   "conformance/fixtures/version_parser.json#parse-stability-alpha-build-meta",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::every_parser_path_handles_large_input",
+  "conformance/fixtures/version_parser.json#parse-stability-final-newline-beta",
+  "conformance/fixtures/version_parser.json#parse-stability-hash-ref-then-dev-branch",
 ]
 
 [[ability]]
@@ -80,6 +83,12 @@ tests = [
   "conformance/fixtures/version_parser.json#normalize-calver-yyyymmdd",
   "conformance/fixtures/version_parser.json#normalize-stable-upper-quirk",
   "conformance/fixtures/version_parser.json#normalize-err-bad-alias-caret",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::adversarial_inputs_never_panic_or_backtrack",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::every_parser_path_handles_large_input",
+  "conformance/fixtures/version_parser.json#normalize-newline-numeric-branch",
+  "conformance/fixtures/version_parser.json#normalize-err-alias-source-upper-stability",
+  "conformance/fixtures/version_parser.json#normalize-newline-stability-beta",
+  "conformance/fixtures/version_parser.json#normalize-newline-keeps-dev-branch",
 ]
 
 [[ability]]
@@ -113,6 +122,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/conformance.rs::version_parser_conformance",
   "conformance/fixtures/version_parser.json#numeric-alias-1-2-x-dev",
   "conformance/fixtures/version_parser.json#numeric-alias-dev-master",
+  "conformance/fixtures/version_parser.json#numeric-alias-final-newline",
 ]
 
 [[ability]]
@@ -127,6 +137,17 @@ tests = [
   "conformance/fixtures/version_parser.json#parse-c-hyphen-beta-partial",
   "conformance/fixtures/version_parser.json#parse-c-or-contiguous-collapse",
   "conformance/fixtures/version_parser.json#parse-c-err-ruby-tilde-gt",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::adversarial_inputs_never_panic_or_backtrack",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::every_parser_path_handles_large_input",
+  "conformance/fixtures/version_parser.json#parse-constraint-double-space-before-as",
+  "conformance/fixtures/version_parser.json#parse-constraint-ignores-text-after-newline",
+  "conformance/fixtures/version_parser.json#parse-constraint-star-final-newline",
+  "conformance/fixtures/version_parser.json#parse-constraint-tilde-float-overflow",
+  "conformance/fixtures/version_parser.json#parse-constraint-dev-ref-second-hash",
+  "conformance/fixtures/version_parser.json#parse-constraint-pretty-zero",
+  "conformance/fixtures/version_parser.json#parse-constraint-dev-ref-newline-then-as",
+  "conformance/fixtures/version_parser.json#parse-constraint-xrange-ref-newline-alias-err",
+  "conformance/fixtures/version_parser.json#parse-constraint-ref-on-number-err",
 ]
 
 # ---------------------------------------------------------------------------
@@ -154,6 +175,8 @@ tests = [
   "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
   "conformance/fixtures/semver.json#satisfied-by-tilde",
   "conformance/fixtures/semver.json#satisfied-by-or-range",
+  "conformance/fixtures/semver.json#satisfied-by-empty-list-invalid-constraint",
+  "conformance/fixtures/semver.json#satisfied-by-invalid-constraint-then-version",
 ]
 
 [[ability]]
@@ -166,6 +189,7 @@ tests = [
   "conformance/fixtures/semver.json#sort-mixed",
   "conformance/fixtures/semver.json#sort-branches",
   "conformance/fixtures/semver.json#sort-stabilities",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::sort_keeps_equal_spelled_versions_in_input_order",
 ]
 
 [[ability]]
@@ -177,6 +201,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/conformance.rs::semver_conformance",
   "conformance/fixtures/semver.json#rsort-mixed",
   "conformance/fixtures/semver.json#rsort-branches",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::sort_keeps_equal_spelled_versions_in_input_order",
 ]
 
 # ---------------------------------------------------------------------------
@@ -259,6 +284,21 @@ tests = [
   "conformance/fixtures/comparator.json#cmp-op-beta-lt",
   "conformance/fixtures/comparator.json#cmp-op-patch-gt-stable",
   "conformance/fixtures/comparator.json#cmp-op-invalid",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::version_compare_reads_parts_like_php",
+  "conformance/fixtures/comparator.json#cmp-leading-plus-vs-letter",
+  "conformance/fixtures/comparator.json#cmp-leading-dot-two-parts",
+  "conformance/fixtures/comparator.json#cmp-overflow-saturates",
+  "conformance/fixtures/comparator.json#cmp-nul-truncates",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::version_compare_follows_php_on_every_byte",
+  "conformance/fixtures/comparator.json#cmp-hash-after-version-equals-none",
+  "conformance/fixtures/comparator.json#cmp-leading-space-then-word",
+  "conformance/fixtures/comparator.json#cmp-no-word-vs-no-word",
+  "conformance/fixtures/comparator.json#cmp-hash-first-keeps-dots",
+  "conformance/fixtures/comparator.json#cmp-hash-chained-words",
+  "conformance/fixtures/comparator.json#cmp-number-equals-hash-with-empty-words",
+  "conformance/fixtures/comparator.json#cmp-hash-vs-number-then-hash-word",
+  "conformance/fixtures/comparator.json#cmp-number-vs-hash-separator-words",
+  "conformance/fixtures/comparator.json#cmp-wide-numbers-saturate",
 ]
 
 # ---------------------------------------------------------------------------
@@ -299,6 +339,9 @@ tests = [
   "conformance/fixtures/constraints.json#vc-patch-eq-pl",
   "conformance/fixtures/constraints.json#vc-branch-lt-cb",
   "conformance/fixtures/constraints.json#vc-invalid-op",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::constraint_version_compare_checks_the_operator_as_written",
+  "conformance/fixtures/constraints.json#vc-ne-alt-branch-no-cb",
+  "conformance/fixtures/constraints.json#vc-eq-alt-same-branches-cb",
 ]
 
 [[ability]]
@@ -323,6 +366,9 @@ tests = [
   "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::match_all_and_match_none_constraints",
   "conformance/fixtures/constraints.json#constraint-new-pretty",
   "conformance/fixtures/constraints.json#multi-new-pretty",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::match_all_and_match_none_constraints",
+  "conformance/fixtures/constraints.json#constraint-pretty-zero-string",
+  "conformance/fixtures/constraints.json#multi-constraint-pretty-zero-string",
 ]
 
 [[ability]]
@@ -334,6 +380,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/conformance.rs::constraints_conformance",
   "conformance/fixtures/constraints.json#multi-new-conj",
   "conformance/fixtures/constraints.json#multi-new-err-one",
+  "conformance/fixtures/constraints.json#multi-new-wide-bounds",
 ]
 
 [[ability]]
@@ -402,6 +449,12 @@ tests = [
   "conformance/fixtures/constraints.json#bound-info-pos-inf",
   "conformance/fixtures/constraints.json#bound-cmp-excl-gt-incl",
   "conformance/fixtures/constraints.json#bound-cmp-invalid-op",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::bound_compare_to_reads_versions_like_php",
+  "conformance/fixtures/constraints.json#bound-cmp-loose-eq-int-float",
+  "conformance/fixtures/constraints.json#bound-cmp-loose-eq-trailing-space",
+  "conformance/fixtures/constraints.json#bound-cmp-loose-eq-infinity",
+  "conformance/fixtures/constraints.json#bound-cmp-numeric-words",
+  "conformance/fixtures/constraints.json#bound-cmp-wide-overflow-not-equal",
 ]
 
 # ---------------------------------------------------------------------------
@@ -428,6 +481,7 @@ tests = [
   "conformance/fixtures/intervals.json#iv-get-sorted",
   "conformance/fixtures/intervals.json#iv-get-consecutive-merge",
   "conformance/fixtures/intervals.json#iv-get-nested-disj-conj",
+  "conformance/fixtures/intervals.json#iv-get-end-sorts-before-start",
 ]
 
 [[ability]]
@@ -440,6 +494,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::compact_preserves_matched_set_including_dev",
   "conformance/fixtures/intervals.json#compact-whole-line-minus-two-named-dev",
   "conformance/fixtures/intervals.json#compact-conj-complex-ne",
+  "conformance/fixtures/intervals.json#iv-compact-end-sorts-before-start",
 ]
 
 [[ability]]
@@ -452,6 +507,8 @@ tests = [
   "conformance/fixtures/intervals.json#subset-star-ne-or-eq",
   "conformance/fixtures/intervals.json#subset-star-not-nodev",
   "conformance/fixtures/intervals.json#subset-match-none-in-all",
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::intervals_count_an_end_that_sorts_before_its_start",
+  "conformance/fixtures/intervals.json#subset-upper-below-lower",
 ]
 
 [[ability]]
@@ -463,6 +520,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/conformance.rs::intervals_conformance",
   "conformance/fixtures/intervals.json#intersect-overlap-true",
   "conformance/fixtures/intervals.json#intersect-conj-disj-false",
+  "conformance/fixtures/intervals.json#inter-upper-below-lower",
 ]
 
 [[ability]]
@@ -499,4 +557,14 @@ tests = [
   "conformance/fixtures/constraints.json#compile-dev-escape-quotes",
   "conformance/fixtures/constraints.json#compile-multi-conj-caret",
   "conformance/fixtures/constraints.json#compile-multi-disj-short-circuit-true",
+]
+
+[[ability]]
+id = "semver.sort.tie_order"
+upstream = "The order of versions that compare equal but are spelled differently in Semver::sort() and Semver::rsort()"
+status = "diverged"
+core = false
+reason = "PHP's comparator ranks either of two such versions as the greater one, whichever side it is on, so their order comes from PHP's `usort` algorithm. The package standards do not let a port copy C sources, so the port keeps them in input order. Versions that compare differently, and identical versions, sort as in PHP."
+tests = [
+  "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::sort_keeps_equal_spelled_versions_in_input_order",
 ]

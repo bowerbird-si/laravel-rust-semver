@@ -566,6 +566,50 @@
                     "message": "Invalid version string \"not-a-version\""
                 }
             }
+        },
+        {
+            "id": "satisfied-by-empty-list-invalid-constraint",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [],
+                "constraints": "~>1.0"
+            },
+            "out": {
+                "ok": []
+            }
+        },
+        {
+            "id": "satisfied-by-invalid-version-first",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [
+                    "nope"
+                ],
+                "constraints": "~>1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"nope\""
+                }
+            }
+        },
+        {
+            "id": "satisfied-by-invalid-constraint-then-version",
+            "fn": "semver.satisfied_by",
+            "args": {
+                "versions": [
+                    "1.0",
+                    "nope"
+                ],
+                "constraints": "~>1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint ~>1.0: Invalid operator \"~>\", you probably meant to use the \"~\" operator"
+                }
+            }
         }
     ]
 }

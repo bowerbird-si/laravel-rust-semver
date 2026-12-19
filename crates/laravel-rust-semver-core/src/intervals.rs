@@ -3,6 +3,7 @@
 //! Provenance: ported from `composer/semver` 3.6.1 (`src/Interval.php` and `src/Intervals.php`, MIT).
 
 use std::cmp::Ordering;
+use std::collections::HashSet;
 
 use crate::constraint::{
     Constraint, MatchAllConstraint, MatchNoneConstraint, MultiConstraint, Operator,
@@ -449,13 +450,18 @@ impl Intervals {
         };
 
         // Preserve first-seen order while deduplicating (matches PHP's `array_values(array_unique(...))`).
-        let mut deduped = Vec::with_capacity(branches.names.len());
-        for name in branches.names {
-            if !deduped.contains(&name) {
-                deduped.push(name);
-            }
-        }
-        branches.names = deduped;
+        let mut seen = HashSet::with_capacity(branches.names.len());
+        let first_seen: Vec<bool> = branches
+            .names
+            .iter()
+            .map(|name| seen.insert(name.as_str()))
+            .collect();
+        let mut index = 0;
+        branches.names.retain(|_| {
+            let keep = first_seen[index];
+            index += 1;
+            keep
+        });
 
         if numeric_groups.len() == 1 {
             return IntervalSet {
@@ -495,21 +501,18 @@ impl Intervals {
             }
         });
 
-        let mut active_intervals: usize = 0;
+        // The count goes below zero when an end sorts before its start; PHP does not clamp it.
+        let mut active_intervals: i64 = 0;
         let mut intervals: Vec<Interval> = Vec::new();
         let activation_threshold = if multi.is_conjunctive() {
-            numeric_groups.len()
+            numeric_groups.len() as i64
         } else {
             1
         };
         let mut start: Option<Constraint> = None;
 
         for border in borders {
-            if border.is_start {
-                active_intervals += 1;
-            } else {
-                active_intervals = active_intervals.saturating_sub(1);
-            }
+            active_intervals += if border.is_start { 1 } else { -1 };
 
             if start.is_none() && active_intervals >= activation_threshold {
                 start = Some(Constraint::from_operator(border.operator, border.version));

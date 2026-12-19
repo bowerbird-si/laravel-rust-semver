@@ -382,6 +382,1374 @@
                     "message": "Invalid operator \"!==\" given, expected one of: =, ==, <, <=, >, >=, <>, !="
                 }
             }
+        },
+        {
+            "id": "cmp-leading-plus-vs-letter",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "+",
+                "operator": "==",
+                "version2": "W"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dash-x",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-x",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dash-upper",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-O",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dash-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-A",
+                "operator": "==",
+                "version2": "-a"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dash-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-1",
+                "operator": "<",
+                "version2": "_K9"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-underscore-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "_K9",
+                "operator": ">",
+                "version2": "-1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dash-branch-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-z5",
+                "operator": ">",
+                "version2": "_3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".2",
+                "operator": "<",
+                "version2": "+k6"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-dot-vs-underscore",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".",
+                "operator": "<",
+                "version2": "_"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-dash-vs-dot",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-",
+                "operator": "<",
+                "version2": "."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-dot-vs-dash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".",
+                "operator": "<",
+                "version2": "-"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-letter",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".x",
+                "operator": "<",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-two-parts",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".x",
+                "operator": "==",
+                "version2": "x.x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-letter-vs-leading-dot",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": ">",
+                "version2": ".x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-digit-x",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".1",
+                "operator": "==",
+                "version2": "x1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-vs-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".1",
+                "operator": "<",
+                "version2": "1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-crlf-trailing",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\r\n",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-trailing-space",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0 ",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-after-separator",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-@",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-non-ascii-after-separator",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-é",
+                "operator": ">",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-emoji-after-separator",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-🦀",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-emoji-vs-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-🦀",
+                "operator": ">",
+                "version2": "1.0-a"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-before-letter",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-@a",
+                "operator": "==",
+                "version2": "1.0-a"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-upper-dev",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "DEV",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-mixed-case-rc",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "Rc",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-upper-rc",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "RC",
+                "operator": "==",
+                "version2": "rc"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-mixed-case-beta",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "bETA",
+                "operator": "==",
+                "version2": "beta"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-mixed-case-pl",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "pL",
+                "operator": "==",
+                "version2": "p"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-stable-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "stable",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-unknown-words-equal",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "==",
+                "version2": "zz"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-letter-digit-split",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x1",
+                "operator": ">",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-overflow-saturates",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "9999999999999999999999999999999990",
+                "operator": "==",
+                "version2": "9000000000000000000000000000000001"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-long-leading-zeros",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.000000000000000000009",
+                "operator": "<",
+                "version2": "1.000000000000000000010"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-int-max-vs-overflow",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "9223372036854775807",
+                "operator": "==",
+                "version2": "9223372036854775808"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-abc-is-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-abc",
+                "operator": "==",
+                "version2": "1.0-alpha"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-r-is-unknown",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-r",
+                "operator": "==",
+                "version2": "1.0-zzz"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-unknown-below-dev",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-x",
+                "operator": "<",
+                "version2": "1.0-dev"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-pl-above-release",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-pl",
+                "operator": ">",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-empty-vs-separators",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "",
+                "operator": "<",
+                "version2": "."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-separators-vs-empty",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".",
+                "operator": ">",
+                "version2": ""
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-separators-vs-separators",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "..",
+                "operator": "<",
+                "version2": "."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-separator-run-vs-dot",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".-",
+                "operator": "<",
+                "version2": "."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-nul-truncates",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\u0000.9",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-after-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0@",
+                "operator": "==",
+                "version2": "1.0-x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-then-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0@1",
+                "operator": "==",
+                "version2": "1.0-x-1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-nul-start",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\u00001.0",
+                "operator": "<",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-letter-run-at-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x@",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-two-at-after-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0@@",
+                "operator": "==",
+                "version2": "1.0-x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-between-letters",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x@x",
+                "operator": "==",
+                "version2": "x.x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-then-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x@a",
+                "operator": "==",
+                "version2": "x.a"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-at-start-then-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "@a",
+                "operator": "==",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-separator-after-version-equals-none",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-after-version-equals-none",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0#",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-word-below-number",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0#",
+                "operator": "<",
+                "version2": "1.0.1"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-hash-word-above-alpha",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0#",
+                "operator": ">",
+                "version2": "1.0-alpha"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-cr-after-digit-is-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\r",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-lf-after-digit-is-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\n",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-space-after-digit-is-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0 ",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-vtab-after-digit-is-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\u000b",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-emoji-after-digit-is-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0🦀",
+                "operator": "<",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-ranks-as-number",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#",
+                "operator": "==",
+                "version2": "1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-n-ranks-as-number",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#N#",
+                "operator": "==",
+                "version2": "1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-first-keeps-rest",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#$x",
+                "operator": ">",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-first-vs-letter-reversed",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "<",
+                "version2": "#$x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-separator-then-digit",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-1",
+                "operator": "<",
+                "version2": "1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-double-separator-collapses",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1..0",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-mixed-separators-collapse",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1._-0",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-separator-then-at-then-letter",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-@a",
+                "operator": "==",
+                "version2": "x.a"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-space-inside-separator-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "- x1",
+                "operator": "<",
+                "version2": "xx"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-space-then-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "  patch ",
+                "operator": ">",
+                "version2": " alpha "
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-space-unknown-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "  trunk",
+                "operator": "<",
+                "version2": "master"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-space-then-v",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "  v1.1",
+                "operator": "<",
+                "version2": "x "
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-no-word-vs-empty",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".",
+                "operator": ">",
+                "version2": ""
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-no-word-vs-no-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-",
+                "operator": "<",
+                "version2": "."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-no-word-vs-no-word-same",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".-",
+                "operator": "<",
+                "version2": ".-"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-empty-vs-no-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "",
+                "operator": ">",
+                "version2": ".-"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-leading-dot-empty-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".5",
+                "operator": ">",
+                "version2": "x"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-dot-numbers",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".5",
+                "operator": "<",
+                "version2": ".6"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-only-dot-vs-leading-dot",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": ".",
+                "operator": "<",
+                "version2": ".5"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-trailing-dot-below-hash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#.",
+                "operator": "<",
+                "version2": "#"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-first-keeps-dots",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1ifpTN",
+                "operator": "<",
+                "version2": "#.."
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-dev-word-case",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-dev",
+                "operator": ">",
+                "version2": "1.0-DEV"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-p-word-above-number",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0-p",
+                "operator": ">",
+                "version2": "1.0-1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-nul-ends-string",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1.0\u0000.9",
+                "operator": "==",
+                "version2": "1.0"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-nul-start-equals-empty",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\u0000",
+                "operator": "==",
+                "version2": ""
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-wide-numbers-saturate",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "18446744073709551616",
+                "operator": "==",
+                "version2": "18446744073709551617"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-wide-number-vs-decimal",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "9223372036854775808",
+                "operator": "<",
+                "version2": "9223372036854775807.007"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-number-equals-hash-with-empty-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "00000000000000000000010",
+                "operator": "==",
+                "version2": "#abcvRc.._"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-hash-then-separator-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "<",
+                "version2": "#x._"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-then-digit-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1",
+                "operator": "<",
+                "version2": "#x.1"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-chained-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "<",
+                "version2": "#x.#1.#2.#3"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-number-then-hash-dots",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1",
+                "operator": "==",
+                "version2": "1.#.#.#."
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-words-versus-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "<",
+                "version2": "#x.y#z"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-vs-number-then-hash-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#",
+                "operator": ">",
+                "version2": "8##v"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-trailing-vs-hash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "41#.",
+                "operator": "==",
+                "version2": "#"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-vs-number-hash-word",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#",
+                "operator": "==",
+                "version2": "8#v"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-vs-hash-dots",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#",
+                "operator": "<",
+                "version2": "#.#."
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-hash-n-vs-hash-dots",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#N#",
+                "operator": "<",
+                "version2": "#.#.#"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-number-vs-hash-separator-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1",
+                "operator": "<",
+                "version2": "#x-y.#"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-number-vs-hash-separator-words-underscore",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "1",
+                "operator": "<",
+                "version2": "#x._y"
+            },
+            "out": {
+                "ok": false
+            }
+        },
+        {
+            "id": "cmp-word-vs-number-hash-word-separator",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "x",
+                "operator": "<",
+                "version2": "1.#x-y"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-hash-and-at",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "#%Ve\n<hm",
+                "operator": "<",
+                "version2": "0#9L"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-tab-hash-pipes",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\t123456#abc||#abc9\t",
+                "operator": "<",
+                "version2": "\u000bx_*.123456+*\f"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-patch-word-vs-hash-dev-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-patch1",
+                "operator": ">",
+                "version2": "stable1#-+-dev+-fooalphaxalphax"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-zero-hash-beta-vs-hash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "0#@beta-betapatch4-RC1+b1+b2stable",
+                "operator": "<",
+                "version2": "#abc9"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-cr-hash-rc-beta",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\n9999999999999999999#rc1-beta+ALPHAdevfoo-B+\u000b",
+                "operator": ">",
+                "version2": "\tV99999999999999999999"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-vtab-hash-words",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\u000balfaX.XB-RC.2#abcdefault -a ",
+                "operator": "<",
+                "version2": "\n\nX-RC.2"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-formfeed-star-hash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\f*+9223372036854775807#00000000000000000000010@beta\n",
+                "operator": ">",
+                "version2": " 9223372036854775808"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-newline-separator-dash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\n2-",
+                "operator": "<",
+                "version2": "\fV2#18446744073709551616.X-B\n\n"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-tab-v-hash-dev",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\tv99999999999999999999#00000000000000000000009+9-*@dev ",
+                "operator": ">",
+                "version2": "ALPHA_9223372036854775807.*- "
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-formfeed-one-hash",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "\f1#. \t ",
+                "operator": "==",
+                "version2": "\u000bX-01"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-leading-zeros-underscore-vs-hash-stable",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": " \t   010000000000000000000_ ",
+                "operator": "<",
+                "version2": "  9223372036854775807#2026-abc_9999999999999999999@stable "
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-wide-stars-vs-hash-at",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "5555555555555555555555555.*.*",
+                "operator": "<",
+                "version2": "9223372036854775807#abc1@-"
+            },
+            "out": {
+                "ok": true
+            }
+        },
+        {
+            "id": "cmp-alpha-hash-stable-vs-stars",
+            "fn": "comparator.compare",
+            "args": {
+                "version1": "-alpha.1#stable1\rp\t",
+                "operator": ">",
+                "version2": "\n\n1.*\n\n"
+            },
+            "out": {
+                "ok": true
+            }
         }
     ]
 }

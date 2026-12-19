@@ -1028,6 +1028,88 @@
           "expr": "^1.0"
         }
       }
+    },
+    {
+      "id": "iv-get-end-sorts-before-start",
+      "fn": "intervals.get",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "> 1.0-a || < 0.0.0.0-dev-dev || == 1.0.0.0"
+        }
+      }
+    },
+    {
+      "id": "iv-get-dev-dev-below-dev",
+      "fn": "intervals.get",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "< 0.0.0.0-dev-dev"
+        }
+      }
+    },
+    {
+      "id": "iv-compact-end-sorts-before-start",
+      "fn": "intervals.compact_constraint",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "> 1.0-a || < 0.0.0.0-dev-dev || == 1.0.0.0"
+        }
+      }
+    },
+    {
+      "id": "iv-get-or-with-nul-version",
+      "fn": "intervals.get",
+      "args": {
+        "constraint": {
+          "kind": "parsed",
+          "expr": "> 12345.10000000000000000000-a\n || <\t0.0.0.0-dev\u0000 || = \u00001-stable \t "
+        }
+      }
+    },
+    {
+      "id": "subset-upper-below-lower",
+      "fn": "intervals.is_subset_of",
+      "args": {
+        "candidate": {
+          "kind": "parsed",
+          "expr": ">\n\r\nV2026-dev@beta "
+        },
+        "constraint": {
+          "kind": "parsed",
+          "expr": "<\nV0-dev@beta"
+        }
+      }
+    },
+    {
+      "id": "inter-upper-below-lower",
+      "fn": "intervals.have_intersections",
+      "args": {
+        "a": {
+          "kind": "parsed",
+          "expr": ">\n\r\nV2026-dev@beta "
+        },
+        "b": {
+          "kind": "parsed",
+          "expr": "<\nV0-dev@beta"
+        }
+      }
+    },
+    {
+      "id": "subset-equal-bounds-wide",
+      "fn": "intervals.is_subset_of",
+      "args": {
+        "candidate": {
+          "kind": "parsed",
+          "expr": "9223372036854775808,9223372036854775807.007"
+        },
+        "constraint": {
+          "kind": "parsed",
+          "expr": ">=9223372036854775807.007, <=9223372036854775808"
+        }
+      }
     }
   ]
 }

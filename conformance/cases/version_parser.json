@@ -2111,6 +2111,578 @@
       "args": {
         "constraints": "^8 || ^"
       }
+    },
+    {
+      "id": "parse-stability-final-newline-beta",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta\n"
+      }
+    },
+    {
+      "id": "parse-stability-final-newline-rc",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-RC1\n"
+      }
+    },
+    {
+      "id": "parse-stability-newline-then-text",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta\nx"
+      }
+    },
+    {
+      "id": "parse-stability-crlf",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta\r\n"
+      }
+    },
+    {
+      "id": "parse-stability-hash-ref-before-final-newline",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta#x\n"
+      }
+    },
+    {
+      "id": "parse-stability-hash-ref-mid-line",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta#x\ny"
+      }
+    },
+    {
+      "id": "parse-stability-hash-ref-then-dev-branch",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0#x\ny-dev"
+      }
+    },
+    {
+      "id": "parse-stability-hash-ref-eats-trailing-spaces",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0+0-dev#abc  "
+      }
+    },
+    {
+      "id": "parse-stability-build-metadata-newline",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-beta+x\ny"
+      }
+    },
+    {
+      "id": "parse-stability-plus-swallows-dev",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0-x+dev"
+      }
+    },
+    {
+      "id": "parse-stability-nul-before-dev",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0\u0000-dev"
+      }
+    },
+    {
+      "id": "parse-stability-final-newline-stable",
+      "fn": "version_parser.parse_stability",
+      "args": {
+        "version": "1.0\n"
+      }
+    },
+    {
+      "id": "normalize-newline-numeric-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n1.x-dev"
+      }
+    },
+    {
+      "id": "normalize-newline-named-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\nfoo-dev"
+      }
+    },
+    {
+      "id": "normalize-two-newlines-numeric-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n\n1.2.x-dev"
+      }
+    },
+    {
+      "id": "normalize-leading-newline-numeric-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "\n1.2.x-dev"
+      }
+    },
+    {
+      "id": "normalize-branch-line-newline-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.2.x-dev\nx-dev"
+      }
+    },
+    {
+      "id": "normalize-err-alias-source-upper-stability",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "bad",
+        "full_version": "bad as 1.0@BETA"
+      }
+    },
+    {
+      "id": "normalize-err-alias-exact-final-newline",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "bad",
+        "full_version": "x as bad\n"
+      }
+    },
+    {
+      "id": "normalize-err-alias-source-final-newline",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "bad",
+        "full_version": "bad as 1.0\n"
+      }
+    },
+    {
+      "id": "normalize-err-alias-source-lower-stability",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "bad",
+        "full_version": "bad as 1.0@beta"
+      }
+    },
+    {
+      "id": "normalize-err-alias-exact-lower-stability",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "bad",
+        "full_version": "x as bad@beta"
+      }
+    },
+    {
+      "id": "numeric-alias-final-newline",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.2.x-dev\n"
+      }
+    },
+    {
+      "id": "numeric-alias-two-final-newlines",
+      "fn": "version_parser.parse_numeric_alias_prefix",
+      "args": {
+        "branch": "1.2.x-dev\n\n"
+      }
+    },
+    {
+      "id": "parse-constraint-star-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "*\n 2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-ignores-text-after-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0\nfoo"
+      }
+    },
+    {
+      "id": "parse-constraint-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0\n"
+      }
+    },
+    {
+      "id": "parse-constraint-newline-space-and-split",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0\n 2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-double-space-before-as",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0  as 2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-double-space-as-end",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0  as"
+      }
+    },
+    {
+      "id": "parse-constraint-triple-space-alias",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0   as   1.0.0"
+      }
+    },
+    {
+      "id": "parse-constraint-tab-alias",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0\tas\t1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2\n"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-final-newline-and-split",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1.2\n 2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-caret-newline-then-text",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^\nfoo"
+      }
+    },
+    {
+      "id": "parse-constraint-operator-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=\n1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-operator-newline-invalid",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=\nfoo"
+      }
+    },
+    {
+      "id": "parse-constraint-operator-spaces-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=  \n  1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-xrange-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.x\n"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-main#abc\n x"
+      }
+    },
+    {
+      "id": "parse-constraint-space-before-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0 ,2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-two-spaces-before-comma",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0  ,2.0"
+      }
+    },
+    {
+      "id": "parse-constraint-stability-flag-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": ">=1.0@beta\n"
+      }
+    },
+    {
+      "id": "parse-constraint-stability-only-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "@dev\n"
+      }
+    },
+    {
+      "id": "parse-constraint-branch-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "x-dev\n"
+      }
+    },
+    {
+      "id": "parse-constraint-branch-dev-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0\n-dev"
+      }
+    },
+    {
+      "id": "parse-constraint-hyphen-range-final-newline",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0 - 2.0\n"
+      }
+    },
+    {
+      "id": "parse-constraint-hyphen-range-newline-and-split",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0 - 2.0\n 3.0"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-float-overflow",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~99999999999999999999"
+      }
+    },
+    {
+      "id": "parse-constraint-caret-float-overflow",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^99999999999999999999.1"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-int-max-plus-one",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~9223372036854775808"
+      }
+    },
+    {
+      "id": "parse-constraint-caret-two-to-the-sixty-fourth",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "^18446744073709551616"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-huge-minor",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~1000000000000000000000000000.1.2"
+      }
+    },
+    {
+      "id": "parse-constraint-xrange-huge-major",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "100000000000000000000.*"
+      }
+    },
+    {
+      "id": "parse-constraint-xrange-twenty-nine",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "99999999999999999999.*"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-above-int-max",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~9999999999999999999"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-leading-zeros",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~007"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-long-leading-zeros",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~00000000000000000000000000007"
+      }
+    },
+    {
+      "id": "parse-constraint-tilde-int-max",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "~9223372036854775806"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-second-hash",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "-rc-beta++#.x-dev#-p1"
+      }
+    },
+    {
+      "id": "parse-constraint-nul-before-alias",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "  X-RCX\u0000 as  1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-leading-nul",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "\u0000x-dev"
+      }
+    },
+    {
+      "id": "parse-constraint-pretty-zero",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "0"
+      }
+    },
+    {
+      "id": "normalize-newline-stability-beta",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n@beta"
+      }
+    },
+    {
+      "id": "normalize-newline-stability-stable",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n@stable"
+      }
+    },
+    {
+      "id": "normalize-two-newlines-stability-err",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n\n@beta"
+      }
+    },
+    {
+      "id": "normalize-newline-build-metadata",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0+build\n@dev"
+      }
+    },
+    {
+      "id": "normalize-newline-numeric-branch-stability",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.2.x-dev\n@beta"
+      }
+    },
+    {
+      "id": "normalize-newline-keeps-dev-branch",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "dev-main\n@beta"
+      }
+    },
+    {
+      "id": "normalize-newline-master-err",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "master\n@beta"
+      }
+    },
+    {
+      "id": "normalize-newline-alias-err",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0\n as 1.0\n@beta"
+      }
+    },
+    {
+      "id": "parse-constraint-xrange-ref-newline-alias-err",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "v1+9999999.12345.x-dev#abc as\n1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-newline-then-as",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "  DEV-alpha#.x-devtrunk-pl1Alpha-Dev\n as"
+      }
+    },
+    {
+      "id": "parse-constraint-xrange-ref-crlf-as-err",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "  V0.x-dev#abc\r\n as 1.0 "
+      }
+    },
+    {
+      "id": "parse-constraint-ref-newline-alias-error-text",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "!==\u0000.x-dev#abc\n as dev-main"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-newline-as-keeps-ref",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-main#abc\n as 1.0.0"
+      }
+    },
+    {
+      "id": "parse-constraint-ref-on-number-err",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0#abc"
+      }
+    },
+    {
+      "id": "parse-constraint-ref-on-number-alias-err",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0#abc as 1.0"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-alias",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-main#abc as 1.0.0"
+      }
+    },
+    {
+      "id": "parse-constraint-dev-ref-two-newlines",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "dev-main#abc\n\n"
+      }
+    },
+    {
+      "id": "parse-constraint-wide-bounds",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "9223372036854775808,9223372036854775807.007"
+      }
     }
   ]
 }

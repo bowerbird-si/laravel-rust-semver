@@ -7,7 +7,7 @@ use std::fmt;
 use std::str::FromStr;
 
 use crate::error::Error;
-use crate::version_compare::{php_version_compare, php_version_compare_op};
+use crate::version_compare::{php_loose_string_eq, php_version_compare, php_version_compare_op};
 
 /// The positive infinity version string (`PHP_INT_MAX . '.0.0.0'` on 64-bit PHP).
 pub const POSITIVE_INFINITY_VERSION: &str = "9223372036854775807.0.0.0";
@@ -186,7 +186,9 @@ impl Bound {
             });
         }
 
-        if self == other {
+        // PHP's `$this == $other`: the same inclusivity and loosely equal versions, so `"1"` and
+        // `"1.0"` are the same bound.
+        if self.inclusive == other.inclusive && php_loose_string_eq(&self.version, &other.version) {
             return Ok(false);
         }
 
@@ -294,10 +296,25 @@ impl Constraint {
     /// (`Constraint::versionCompare` in PHP).
     pub fn version_compare(a: &str, b: &str, operator: &str, compare_branches: bool) -> Result<bool, Error> {
         let op = Operator::parse(operator)?;
-        Ok(Self::version_compare_op(a, b, op, compare_branches))
+        let a_is_branch = a.starts_with("dev-");
+        let b_is_branch = b.starts_with("dev-");
+
+        // PHP tests the operator as it is written: `<>` is not `!=`, and `=` is not `==`.
+        if operator == "!=" && (a_is_branch || b_is_branch) {
+            return Ok(a != b);
+        }
+        if a_is_branch && b_is_branch {
+            return Ok(operator == "==" && a == b);
+        }
+        if !compare_branches && (a_is_branch || b_is_branch) {
+            return Ok(false);
+        }
+
+        Ok(php_version_compare_op(a, b, op))
     }
 
-    /// Compares two version strings using a typed [`Operator`].
+    /// Compares two version strings using a typed [`Operator`], as PHP's constraint matching
+    /// passes it: `Operator::Eq` is `==` and [`Operator::Ne`] is `!=`.
     #[must_use]
     pub fn version_compare_op(a: &str, b: &str, op: Operator, compare_branches: bool) -> bool {
         let a_is_branch = a.starts_with("dev-");

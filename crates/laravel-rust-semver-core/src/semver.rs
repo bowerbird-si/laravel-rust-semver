@@ -32,18 +32,31 @@ impl Semver {
 
     /// Returns all versions from `versions` that satisfy `constraints`
     /// (`Semver::satisfiedBy` in PHP).
+    ///
+    /// PHP filters with `Semver::satisfies`, which normalizes a version before it parses the
+    /// constraints: an invalid first version is reported before an invalid constraint.
     pub fn satisfied_by<S: AsRef<str>>(versions: &[S], constraints: &str) -> Result<Vec<String>, Error> {
+        let mut remaining = versions.iter();
+        let Some(mut current) = remaining.next() else {
+            return Ok(Vec::new());
+        };
+        let mut normalized = VersionParser::normalize(current.as_ref())?;
         let parsed = VersionParser::parse_constraints(constraints)?;
+
         let mut out = Vec::new();
-        for v in versions {
-            let s = v.as_ref();
-            let normalized = VersionParser::normalize(s)?;
+        loop {
             let provider = VersionConstraint::Single(Constraint::from_operator(Operator::Eq, normalized));
             if parsed.matches(&provider) {
-                out.push(s.to_owned());
+                out.push(current.as_ref().to_owned());
+            }
+            match remaining.next() {
+                Some(next) => {
+                    current = next;
+                    normalized = VersionParser::normalize(next.as_ref())?;
+                }
+                None => return Ok(out),
             }
         }
-        Ok(out)
     }
 
     /// Sorts `versions` in ascending semantic version order (`Semver::sort` in PHP).
@@ -64,10 +77,10 @@ impl Semver {
             normalized.push((norm, idx));
         }
 
+        // Versions that compare equal but are spelled differently (`1.0` and `01.0`) keep their
+        // input order. PHP's `usort` orders them by its own sort algorithm, which the package
+        // standards do not allow a port to copy.
         normalized.sort_by(|left, right| {
-            if left.0 == right.0 {
-                return Ordering::Equal;
-            }
             let ord = if Comparator::less_than(&left.0, &right.0) {
                 Ordering::Less
             } else if Comparator::less_than(&right.0, &left.0) {

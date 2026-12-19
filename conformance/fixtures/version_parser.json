@@ -4673,6 +4673,1304 @@
                     "message": "Could not parse version constraint ^: Invalid version string \"^\""
                 }
             }
+        },
+        {
+            "id": "parse-stability-final-newline-beta",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta\n"
+            },
+            "out": {
+                "ok": "beta"
+            }
+        },
+        {
+            "id": "parse-stability-final-newline-rc",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-RC1\n"
+            },
+            "out": {
+                "ok": "RC"
+            }
+        },
+        {
+            "id": "parse-stability-newline-then-text",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta\nx"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "parse-stability-crlf",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta\r\n"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "parse-stability-hash-ref-before-final-newline",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta#x\n"
+            },
+            "out": {
+                "ok": "beta"
+            }
+        },
+        {
+            "id": "parse-stability-hash-ref-mid-line",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta#x\ny"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "parse-stability-hash-ref-then-dev-branch",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0#x\ny-dev"
+            },
+            "out": {
+                "ok": "dev"
+            }
+        },
+        {
+            "id": "parse-stability-hash-ref-eats-trailing-spaces",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0+0-dev#abc  "
+            },
+            "out": {
+                "ok": "dev"
+            }
+        },
+        {
+            "id": "parse-stability-build-metadata-newline",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-beta+x\ny"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "parse-stability-plus-swallows-dev",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0-x+dev"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "parse-stability-nul-before-dev",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0\u0000-dev"
+            },
+            "out": {
+                "ok": "dev"
+            }
+        },
+        {
+            "id": "parse-stability-final-newline-stable",
+            "fn": "version_parser.parse_stability",
+            "args": {
+                "version": "1.0\n"
+            },
+            "out": {
+                "ok": "stable"
+            }
+        },
+        {
+            "id": "normalize-newline-numeric-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n1.x-dev"
+            },
+            "out": {
+                "ok": "1.9999999.9999999.9999999-dev"
+            }
+        },
+        {
+            "id": "normalize-newline-named-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\nfoo-dev"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"1.0\nfoo-dev\""
+                }
+            }
+        },
+        {
+            "id": "normalize-two-newlines-numeric-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n\n1.2.x-dev"
+            },
+            "out": {
+                "ok": "1.2.9999999.9999999-dev"
+            }
+        },
+        {
+            "id": "normalize-leading-newline-numeric-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "\n1.2.x-dev"
+            },
+            "out": {
+                "ok": "1.2.9999999.9999999-dev"
+            }
+        },
+        {
+            "id": "normalize-branch-line-newline-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.2.x-dev\nx-dev"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"1.2.x-dev\nx-dev\""
+                }
+            }
+        },
+        {
+            "id": "normalize-err-alias-source-upper-stability",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "bad",
+                "full_version": "bad as 1.0@BETA"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"bad\" in \"bad as 1.0@BETA\", the alias source must be an exact version, if it is a branch name you should prefix it with dev-"
+                }
+            }
+        },
+        {
+            "id": "normalize-err-alias-exact-final-newline",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "bad",
+                "full_version": "x as bad\n"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"bad\" in \"x as bad\n\", the alias must be an exact version"
+                }
+            }
+        },
+        {
+            "id": "normalize-err-alias-source-final-newline",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "bad",
+                "full_version": "bad as 1.0\n"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"bad\" in \"bad as 1.0\n\", the alias source must be an exact version, if it is a branch name you should prefix it with dev-"
+                }
+            }
+        },
+        {
+            "id": "normalize-err-alias-source-lower-stability",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "bad",
+                "full_version": "bad as 1.0@beta"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"bad\" in \"bad as 1.0@beta\", the alias source must be an exact version, if it is a branch name you should prefix it with dev-"
+                }
+            }
+        },
+        {
+            "id": "normalize-err-alias-exact-lower-stability",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "bad",
+                "full_version": "x as bad@beta"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"bad\" in \"x as bad@beta\", the alias must be an exact version"
+                }
+            }
+        },
+        {
+            "id": "numeric-alias-final-newline",
+            "fn": "version_parser.parse_numeric_alias_prefix",
+            "args": {
+                "branch": "1.2.x-dev\n"
+            },
+            "out": {
+                "ok": "1.2."
+            }
+        },
+        {
+            "id": "numeric-alias-two-final-newlines",
+            "fn": "version_parser.parse_numeric_alias_prefix",
+            "args": {
+                "branch": "1.2.x-dev\n\n"
+            },
+            "out": {
+                "ok": null
+            }
+        },
+        {
+            "id": "parse-constraint-star-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "*\n 2.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[* == 2.0.0.0]",
+                    "pretty": "*\n 2.0",
+                    "lower_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-ignores-text-after-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0\nfoo"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== 1.0.0.0",
+                    "pretty": "1.0\nfoo",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== 1.0.0.0",
+                    "pretty": "1.0\n",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-newline-space-and-split",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0\n 2.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== 1.0.0.0 == 2.0.0.0]",
+                    "pretty": "1.0\n 2.0",
+                    "lower_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-double-space-before-as",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0  as 2.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint  as 2.0: Invalid version string \"as 2.0\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-double-space-as-end",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0  as"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint  as: Invalid version string \"as\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-triple-space-alias",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0   as   1.0.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint  as   1.0.0: Invalid version string \"as   1.0.0\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tab-alias",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0\tas\t1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint 1.0\tas\t1.0: Invalid version string \"1.0\tas\t1.0\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~1.2\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.2.0.0-dev < 2.0.0.0-dev]",
+                    "pretty": "~1.2\n",
+                    "lower_bound": {
+                        "version": "1.2.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-final-newline-and-split",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~1.2\n 2.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"1.2\n-dev\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-caret-newline-then-text",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "^\nfoo"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint ^\nfoo: Invalid version string \"^\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-operator-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": ">=\n1.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": ">= 1.0.0.0-dev",
+                    "pretty": ">=\n1.0",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-operator-newline-invalid",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": ">=\nfoo"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint >=\nfoo: Invalid version string \"foo\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-operator-spaces-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": ">=  \n  1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint >=  \n: Invalid version string \"\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-xrange-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.x\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.0.0.0-dev < 2.0.0.0-dev]",
+                    "pretty": "1.x\n",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "dev-main#abc\n x"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== dev-main *]",
+                    "pretty": "dev-main#abc\n x",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-space-before-comma",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0 ,2.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== 1.0.0.0 == 2.0.0.0]",
+                    "pretty": "1.0 ,2.0",
+                    "lower_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-two-spaces-before-comma",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0  ,2.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== 1.0.0.0 == 2.0.0.0]",
+                    "pretty": "1.0  ,2.0",
+                    "lower_bound": {
+                        "version": "2.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-stability-flag-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": ">=1.0@beta\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": ">= 1.0.0.0-beta",
+                    "pretty": ">=1.0@beta\n",
+                    "lower_bound": {
+                        "version": "1.0.0.0-beta",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-stability-only-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "@dev\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "match_all",
+                    "string": "*",
+                    "pretty": "@dev\n",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-branch-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "x-dev\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-x",
+                    "pretty": "x-dev\n",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-branch-dev-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0\n-dev"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== 1.0.0.0",
+                    "pretty": "1.0\n-dev",
+                    "lower_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-hyphen-range-final-newline",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0 - 2.0\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.0.0.0-dev < 2.1.0.0-dev]",
+                    "pretty": "1.0 - 2.0\n",
+                    "lower_bound": {
+                        "version": "1.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.1.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-hyphen-range-newline-and-split",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0 - 2.0\n 3.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1.0.0.0-dev < 2.1.0.0-dev == 3.0.0.0]",
+                    "pretty": "1.0 - 2.0\n 3.0",
+                    "lower_bound": {
+                        "version": "3.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "2.1.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-float-overflow",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~99999999999999999999"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 99999999999999999999-dev < 1.0E+20.0.0.0-dev]",
+                    "pretty": "~99999999999999999999",
+                    "lower_bound": {
+                        "version": "99999999999999999999-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0E+20.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-caret-float-overflow",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "^99999999999999999999.1"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 99999999999999999999.1.9999999.9999999-dev < 1.0E+20.0.0.0-dev]",
+                    "pretty": "^99999999999999999999.1",
+                    "lower_bound": {
+                        "version": "99999999999999999999.1.9999999.9999999-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0E+20.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-int-max-plus-one",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~9223372036854775808"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 9223372036854775808-dev < 9.2233720368548E+18.0.0.0-dev]",
+                    "pretty": "~9223372036854775808",
+                    "lower_bound": {
+                        "version": "9223372036854775808-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9.2233720368548E+18.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-caret-two-to-the-sixty-fourth",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "^18446744073709551616"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 18446744073709551616-dev < 1.844674407371E+19.0.0.0-dev]",
+                    "pretty": "^18446744073709551616",
+                    "lower_bound": {
+                        "version": "18446744073709551616-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.844674407371E+19.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-huge-minor",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~1000000000000000000000000000.1.2"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 1000000000000000000000000000.1.2.9999999-dev < 1000000000000000000000000000.2.0.0-dev]",
+                    "pretty": "~1000000000000000000000000000.1.2",
+                    "lower_bound": {
+                        "version": "1000000000000000000000000000.1.2.9999999-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-xrange-huge-major",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "100000000000000000000.*"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 100000000000000000000.0.0.0-dev < 1.0E+20.0.0.0-dev]",
+                    "pretty": "100000000000000000000.*",
+                    "lower_bound": {
+                        "version": "100000000000000000000.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0E+20.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-xrange-twenty-nine",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "99999999999999999999.*"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 99999999999999999999.0.0.0-dev < 1.0E+20.0.0.0-dev]",
+                    "pretty": "99999999999999999999.*",
+                    "lower_bound": {
+                        "version": "99999999999999999999.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0E+20.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-above-int-max",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~9999999999999999999"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 9999999999999999999-dev < 1.0E+19.0.0.0-dev]",
+                    "pretty": "~9999999999999999999",
+                    "lower_bound": {
+                        "version": "9999999999999999999-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "1.0E+19.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-leading-zeros",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~007"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 007.0.0.0-dev < 8.0.0.0-dev]",
+                    "pretty": "~007",
+                    "lower_bound": {
+                        "version": "007.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "8.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-long-leading-zeros",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~00000000000000000000000000007"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 00000000000000000000000000007.9999999.9999999.9999999-dev < 8.0.0.0-dev]",
+                    "pretty": "~00000000000000000000000000007",
+                    "lower_bound": {
+                        "version": "00000000000000000000000000007.9999999.9999999.9999999-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "8.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-tilde-int-max",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "~9223372036854775806"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[>= 9223372036854775806-dev < 9223372036854775807.0.0.0-dev]",
+                    "pretty": "~9223372036854775806",
+                    "lower_bound": {
+                        "version": "9223372036854775806-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0-dev",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-second-hash",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "-rc-beta++#.x-dev#-p1"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint -rc-beta++#.x-dev: Invalid version string \"-rc-beta++#.x-dev\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-nul-before-alias",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "  X-RCX\u0000 as  1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint X-RCX\u0000: Invalid version string \"X-RCX\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-leading-nul",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "\u0000x-dev"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-x",
+                    "pretty": "\u0000x-dev",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-pretty-zero",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== 0.0.0.0",
+                    "pretty": "== 0.0.0.0",
+                    "lower_bound": {
+                        "version": "0.0.0.0",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "0.0.0.0",
+                        "inclusive": true
+                    }
+                }
+            }
+        },
+        {
+            "id": "normalize-newline-stability-beta",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n@beta"
+            },
+            "out": {
+                "ok": "1.0.0.0"
+            }
+        },
+        {
+            "id": "normalize-newline-stability-stable",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n@stable"
+            },
+            "out": {
+                "ok": "1.0.0.0"
+            }
+        },
+        {
+            "id": "normalize-two-newlines-stability-err",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n\n@beta"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"1.0\n\n@beta\""
+                }
+            }
+        },
+        {
+            "id": "normalize-newline-build-metadata",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0+build\n@dev"
+            },
+            "out": {
+                "ok": "1.0.0.0"
+            }
+        },
+        {
+            "id": "normalize-newline-numeric-branch-stability",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.2.x-dev\n@beta"
+            },
+            "out": {
+                "ok": "1.2.9999999.9999999-dev"
+            }
+        },
+        {
+            "id": "normalize-newline-keeps-dev-branch",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "dev-main\n@beta"
+            },
+            "out": {
+                "ok": "dev-main\n"
+            }
+        },
+        {
+            "id": "normalize-newline-master-err",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "master\n@beta"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"master\n@beta\""
+                }
+            }
+        },
+        {
+            "id": "normalize-newline-alias-err",
+            "fn": "version_parser.normalize",
+            "args": {
+                "version": "1.0\n as 1.0\n@beta"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Invalid version string \"1.0\n as 1.0\n@beta\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-xrange-ref-newline-alias-err",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "v1+9999999.12345.x-dev#abc as\n1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint v1+9999999.12345.x-dev#abc as\n1.0: Invalid version string \"v1+9999999.12345.x-dev#abc as\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-newline-then-as",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "  DEV-alpha#.x-devtrunk-pl1Alpha-Dev\n as"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-alpha#.x-devtrunk-pl1Alpha-Dev",
+                    "pretty": "  DEV-alpha#.x-devtrunk-pl1Alpha-Dev\n as",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-xrange-ref-crlf-as-err",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "  V0.x-dev#abc\r\n as 1.0 "
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint V0.x-dev#abc\r\n as 1.0: Invalid version string \"V0.x-dev#abc\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-ref-newline-alias-error-text",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "!==\u0000.x-dev#abc\n as dev-main"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint !==\u0000.x-dev#abc\n as dev-main: Invalid version string \"=\u0000.x-dev#abc\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-newline-as-keeps-ref",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "dev-main#abc\n as 1.0.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-main#abc",
+                    "pretty": "dev-main#abc\n as 1.0.0",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-ref-on-number-err",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0#abc"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint 1.0#abc: Invalid version string \"1.0#abc\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-ref-on-number-alias-err",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "1.0#abc as 1.0"
+            },
+            "out": {
+                "err": {
+                    "class": "UnexpectedValueException",
+                    "message": "Could not parse version constraint 1.0#abc: Invalid version string \"1.0#abc\""
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-alias",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "dev-main#abc as 1.0.0"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-main",
+                    "pretty": "dev-main#abc as 1.0.0",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-dev-ref-two-newlines",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "dev-main#abc\n\n"
+            },
+            "out": {
+                "ok": {
+                    "kind": "constraint",
+                    "string": "== dev-main",
+                    "pretty": "dev-main#abc\n\n",
+                    "lower_bound": {
+                        "version": "0.0.0.0-dev",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775807.0.0.0",
+                        "inclusive": false
+                    }
+                }
+            }
+        },
+        {
+            "id": "parse-constraint-wide-bounds",
+            "fn": "version_parser.parse_constraints",
+            "args": {
+                "constraints": "9223372036854775808,9223372036854775807.007"
+            },
+            "out": {
+                "ok": {
+                    "kind": "multi",
+                    "string": "[== 9223372036854775808 == 9223372036854775807.007]",
+                    "pretty": "9223372036854775808,9223372036854775807.007",
+                    "lower_bound": {
+                        "version": "9223372036854775808",
+                        "inclusive": true
+                    },
+                    "upper_bound": {
+                        "version": "9223372036854775808",
+                        "inclusive": true
+                    }
+                }
+            }
         }
     ]
 }

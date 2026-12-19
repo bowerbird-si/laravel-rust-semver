@@ -68,14 +68,20 @@ impl VersionParser {
     /// Returns the stability of a version string (`VersionParser::parseStability` in PHP).
     #[must_use]
     pub fn parse_stability(version: &str) -> Stability {
-        let version = strip_hash_ref_for_stability(version);
+        let replaced;
+        let version = if version.contains('#') {
+            replaced = strip_hash_refs(version);
+            replaced.as_str()
+        } else {
+            version
+        };
 
         if version.starts_with("dev-") || version.ends_with("-dev") {
             return Stability::Dev;
         }
 
-        let lower = version.to_ascii_lowercase();
-        if let Some(m) = find_trailing_modifier_with_build(&lower) {
+        let version = version.to_ascii_lowercase();
+        if let Some(m) = find_trailing_modifier_with_build(&version) {
             if m.dev.is_some() {
                 return Stability::Dev;
             }
@@ -153,19 +159,25 @@ impl VersionParser {
             return Ok(format!("dev-{}", &work[4..]));
         }
 
+        // The patterns below end in `$`, which also holds in front of the one final newline that
+        // only the stability strip can leave behind after the trim. PHP keeps that newline in
+        // `$version` for its error messages, so it is only left out here.
+        let anchored = work.strip_suffix('\n').unwrap_or(work);
+
         // Strip off build metadata: `^([^,\s+]++)\+[^\s]++$`
-        if let Some(before_plus) = strip_build_metadata(work) {
+        if let Some(before_plus) = strip_build_metadata(anchored) {
             work = before_plus;
         }
+        let head = work.strip_suffix('\n').unwrap_or(work);
 
         // Classical versioning: `^v?(\d{1,5}+)(\.\d++)?(\.\d++)?(\.\d++)?{modifier}$`
-        if let Some((base, modifier)) = match_classical_version(work) {
+        if let Some((base, modifier)) = match_classical_version(head) {
             return Ok(format_normalized_with_modifier(base, modifier));
         }
 
         // Date/time-based versioning:
         // `^v?(\d{4}(?:[.:-]?\d{2}){1,6}(?:[.:-]?\d{1,3}){0,2}){modifier}$`
-        if let Some((date_raw, modifier)) = match_datetime_version(work) {
+        if let Some((date_raw, modifier)) = match_datetime_version(head) {
             let base: String = date_raw
                 .chars()
                 .map(|c| if c.is_ascii_digit() { c } else { '.' })
@@ -174,7 +186,7 @@ impl VersionParser {
         }
 
         // Match dev branches: `{(.*?)[.-]?dev$}i`
-        if let Some(branch_prefix) = match_trailing_dev_branch(work) {
+        if let Some(branch_prefix) = match_trailing_dev_branch(head) {
             let normalized = Self::normalize_branch(branch_prefix);
             if !normalized.contains("dev-") {
                 return Ok(normalized);
@@ -203,7 +215,9 @@ impl VersionParser {
     /// Returns `Some("2.1.")` for `"2.1.x-dev"`, or `None` (`false` in PHP) for non-numeric branches.
     #[must_use]
     pub fn parse_numeric_alias_prefix(branch: &str) -> Option<String> {
-        // `^(?P<version>(\d++\.)*\d++)(?:\.x)?-dev$` (case-insensitive)
+        // `^(?P<version>(\d++\.)*\d++)(?:\.x)?-dev$` (case-insensitive); `$` also holds in
+        // front of a final newline.
+        let branch = branch.strip_suffix('\n').unwrap_or(branch);
         if branch.len() < 5 || !ends_with_ignore_ascii_case(branch, "-dev") {
             return None;
         }
@@ -293,14 +307,23 @@ impl VersionParser {
         Ok(parsed)
     }
 
+    /// Parses one AND group the way `VersionParser::parseConstraint` does in PHP.
     fn parse_constraint(raw: &str) -> Result<Vec<VersionConstraint>, Error> {
-        let mut constraint = raw;
-        let mut stability_modifier: Option<&str> = None;
+        // PCRE's `$` also matches in front of a final newline, and none of the anchored patterns
+        // can consume one, so they are applied to the group without that newline. PHP keeps the
+        // newline in `$constraint` for `normalize`, for the lower bound of `~` and `^`, and for
+        // its messages, until one of the strips below replaces it.
+        let carried_newline = raw.ends_with('\n');
+        let mut constraint = raw.strip_suffix('\n').unwrap_or(raw);
+        let mut shows_newline = carried_newline;
 
         // Strip off aliasing.
         if let Some((left, _right)) = split_alias(constraint) {
             constraint = left;
+            shows_newline = false;
         }
+
+        let mut stability_modifier: Option<&str> = None;
 
         // Strip `@stability` flag, keeping non-"stable" (case-sensitive!) modifier.
         if let Some((prefix, flag)) = strip_constraint_stability_flag(constraint) {
@@ -308,11 +331,14 @@ impl VersionParser {
             if flag != "stable" {
                 stability_modifier = Some(flag);
             }
+            shows_newline = false;
         }
 
         // Strip `#refs` on dev branches.
-        if let Some(stripped) = strip_dev_constraint_ref(constraint) {
+        let with_newline = php_constraint_text(constraint, shows_newline);
+        if let Some(stripped) = strip_dev_constraint_ref(&with_newline) {
             constraint = stripped;
+            shows_newline = false;
         }
 
         // Wildcard match-all: `^(v)?[xX*](\.[xX*])*$` (case-insensitive)
@@ -335,9 +361,10 @@ impl VersionParser {
             if let Some(v) = match_version_regex(body) {
                 if is_ruby_op {
                     return Err(Error::InvalidConstraint {
-                        constraint: constraint.to_owned(),
+                        constraint: php_constraint_text(constraint, shows_newline),
                         message: format!(
-                            "Could not parse version constraint {constraint}: Invalid operator \"~>\", you probably meant to use the \"~\" operator"
+                            "Could not parse version constraint {}: Invalid operator \"~>\", you probably meant to use the \"~\" operator",
+                            php_constraint_text(constraint, shows_newline)
                         ),
                     });
                 }
@@ -363,7 +390,10 @@ impl VersionParser {
                         ""
                     };
 
-                let low_input = format!("{}{stability_suffix}", &constraint[1..]);
+                let low_input = format!(
+                    "{}{stability_suffix}",
+                    php_constraint_text(&constraint[1..], shows_newline)
+                );
                 let low_version = Self::normalize(&low_input)?;
                 let lower_bound = VersionConstraint::Single(Constraint::new(">=", low_version)?);
 
@@ -394,7 +424,10 @@ impl VersionParser {
                     ""
                 };
 
-            let low_input = format!("{}{stability_suffix}", &constraint[1..]);
+            let low_input = format!(
+                "{}{stability_suffix}",
+                php_constraint_text(&constraint[1..], shows_newline)
+            );
             let low_version = Self::normalize(&low_input)?;
             let lower_bound = VersionConstraint::Single(Constraint::new(">=", low_version)?);
 
@@ -474,59 +507,55 @@ impl VersionParser {
             return Ok(vec![lower_bound, upper_bound]);
         }
 
-        // Basic comparators: `^(<>|!=|>=?|<=?|==?)?\s*(.*)$`
-        if let Some((op_raw, ver_raw)) = match_basic_comparator(constraint) {
-            let norm_result = match Self::normalize(ver_raw) {
-                Ok(v) => Ok(v),
-                Err(e) => {
-                    if let Some(stem) = ver_raw.strip_suffix("-dev")
-                        && is_simple_branch_chars(ver_raw)
-                    {
-                        Self::normalize(&format!("dev-{stem}"))
-                    } else {
-                        Err(e)
-                    }
-                }
-            };
-
-            match norm_result {
-                Ok(mut version) => {
-                    let op = if op_raw.is_empty() { "=" } else { op_raw };
-
-                    if op != "=="
-                        && op != "="
-                        && let Some(stab_mod) = stability_modifier
-                        && Self::parse_stability(&version) == Stability::Stable
-                    {
-                        version.push('-');
-                        version.push_str(stab_mod);
-                    } else if (op == "<" || op == ">=")
-                        && !has_dash_modifier_suffix(ver_raw)
-                        && !ver_raw.starts_with("dev-")
-                    {
-                        version.push_str("-dev");
-                    }
-
-                    return Ok(vec![VersionConstraint::Single(Constraint::new(op, version)?)]);
-                }
-                Err(e) => {
-                    return Err(Error::InvalidConstraint {
-                        constraint: constraint.to_owned(),
-                        message: format!("Could not parse version constraint {constraint}: {e}"),
-                    });
-                }
+        // Basic comparators: `^(<>|!=|>=?|<=?|==?)?\s*(.*)`. The pattern has no `$` and `.*`
+        // stops at the first newline, so it always matches and the rest of a multi-line group is
+        // ignored.
+        let with_newline = shows_newline.then(|| format!("{constraint}\n"));
+        let working = with_newline.as_deref().unwrap_or(constraint);
+        let (op_raw, ver_raw) = match_basic_comparator(working);
+        let normalized = match Self::normalize(ver_raw) {
+            Ok(version) => Ok(version),
+            // Recover from an invalid constraint like foobar-dev which should be dev-foobar.
+            Err(err) => match ver_raw.strip_suffix("-dev") {
+                Some(stem) if is_simple_branch_chars(ver_raw) => Self::normalize(&format!("dev-{stem}")),
+                _ => Err(err),
+            },
+        };
+        let mut version = match normalized {
+            Ok(version) => version,
+            Err(err) => {
+                return Err(Error::InvalidConstraint {
+                    constraint: php_constraint_text(constraint, shows_newline),
+                    message: format!(
+                        "Could not parse version constraint {}: {err}",
+                        php_constraint_text(constraint, shows_newline)
+                    ),
+                });
             }
+        };
+
+        let op = if op_raw.is_empty() { "=" } else { op_raw };
+
+        if op != "=="
+            && op != "="
+            && let Some(stab_mod) = stability_modifier
+            && Self::parse_stability(&version) == Stability::Stable
+        {
+            version.push('-');
+            version.push_str(stab_mod);
+        } else if (op == "<" || op == ">=")
+            && !has_dash_modifier_suffix(ver_raw)
+            && !ver_raw.starts_with("dev-")
+        {
+            version.push_str("-dev");
         }
 
-        Err(Error::InvalidConstraint {
-            constraint: constraint.to_owned(),
-            message: format!("Could not parse version constraint {constraint}"),
-        })
+        Ok(vec![VersionConstraint::Single(Constraint::new(op, version)?)])
     }
 }
 
 // ---------------------------------------------------------------------------
-// Deterministic ASCII parsing helpers (matching PCRE semantics without ReDoS)
+// Deterministic ASCII parsing helpers (matching PCRE semantics in linear time)
 // ---------------------------------------------------------------------------
 
 fn is_php_trim_byte(b: u8) -> bool {
@@ -601,6 +630,33 @@ fn match_stability_word_ci(s: &str) -> bool {
         || s.eq_ignore_ascii_case("dev")
 }
 
+/// Replaces every `{#.+$}` match with nothing, as `parseStability` does first. `.` stops at a
+/// newline and `$` also holds in front of a final newline, so a `#` is removed together with the
+/// rest of its line when at least one byte follows it up to the end of the string or a final
+/// newline.
+fn strip_hash_refs(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(hash) = rest.find('#') {
+        out.push_str(&rest[..hash]);
+        let tail = &rest[hash + 1..];
+        match tail.find('\n') {
+            None if !tail.is_empty() => return out,
+            Some(newline) if newline > 0 && newline + 1 == tail.len() => {
+                out.push('\n');
+                return out;
+            }
+            _ => {}
+        }
+        out.push('#');
+        rest = tail;
+    }
+    out.push_str(rest);
+    out
+}
+
+const STABILITY_FLAG_WORDS: [&str; 5] = ["stable", "RC", "beta", "alpha", "dev"];
+
 /// Matches `@(?:stable|RC|beta|alpha|dev)$` (case-insensitive).
 fn strip_trailing_stability_flag(s: &str) -> Option<(&str, &str)> {
     let at = s.rfind('@')?;
@@ -639,33 +695,37 @@ fn strip_build_metadata(s: &str) -> Option<&str> {
     Some(&s[..i])
 }
 
-/// Matches `{#.+$}` (dot does not match newline).
-fn strip_hash_ref_for_stability(s: &str) -> &str {
-    if let Some(pos) = s.find('#') {
-        let rest = &s[pos + 1..];
-        if !rest.is_empty() && !rest.contains('\n') {
-            return &s[..pos];
-        }
-    }
-    s
-}
-
-/// Matches `^(dev-[^,\s@]+?|[^,\s@]+?\.x-dev)#.+$` (case-insensitive).
+/// Matches `^(dev-[^,\s@]+?|[^,\s@]+?\.x-dev)#.+$` (case-insensitive): the lazy group grows to
+/// the first `#` whose prefix is a branch name and whose rest is one line of text, as `.`
+/// stops at a newline and `$` holds before one final newline only.
 fn strip_dev_constraint_ref(s: &str) -> Option<&str> {
-    let hash = s.find('#')?;
-    let after = &s[hash + 1..];
-    if after.is_empty() || after.contains('\n') {
-        return None;
-    }
-    let prefix = &s[..hash];
-    if prefix.bytes().any(|b| !is_non_comma_space(b) || b == b'@') {
-        return None;
-    }
-    if prefix.len() > 4 && starts_with_ignore_ascii_case(prefix, "dev-") {
-        return Some(prefix);
-    }
-    if prefix.len() > 6 && ends_with_ignore_ascii_case(prefix, ".x-dev") {
-        return Some(prefix);
+    let bytes = s.as_bytes();
+    // The prefix may not contain a comma, whitespace or `@`.
+    let prefix_end = bytes
+        .iter()
+        .position(|&b| !is_non_comma_space(b) || b == b'@')
+        .unwrap_or(bytes.len());
+
+    // `.+` stops at the first newline, and `$` holds only when that newline is the last byte.
+    let first_newline = s.find('\n').unwrap_or(0);
+
+    for (hash, &b) in bytes.iter().enumerate() {
+        if b != b'#' {
+            continue;
+        }
+        let prefix = &s[..hash];
+        if hash > prefix_end {
+            break;
+        }
+        let interior_newline = hash < first_newline && first_newline + 1 != bytes.len();
+        if hash + 1 == bytes.len() || interior_newline {
+            continue;
+        }
+        let branch = (prefix.len() > 4 && starts_with_ignore_ascii_case(prefix, "dev-"))
+            || (prefix.len() > 6 && ends_with_ignore_ascii_case(prefix, ".x-dev"));
+        if branch {
+            return Some(prefix);
+        }
     }
     None
 }
@@ -782,31 +842,52 @@ fn match_optional_dev_exact(s: &str) -> Option<Option<&str>> {
     None
 }
 
-/// Scans `s` left-to-right for the earliest position where `{modifierRegex}(?:\+.*)?$` matches.
+/// Finds the leftmost match of `{modifierRegex}(?:\+.*)?$` in an already lowercased string.
+///
+/// The modifier never consumes `+` or a newline, so from a given start it can only end at the
+/// first `+` or newline after it, or at the end of the string. `$` holds at the end and in
+/// front of a final newline, and after a `+` only when the rest of the line is the end too.
 fn find_trailing_modifier_with_build(s: &str) -> Option<ModifierMatch<'_>> {
-    // Possible split positions for optional `(?:\+.*)?$`: either the full string,
-    // or every `+` whose remainder has no `\n`.
-    let mut ends: Vec<usize> = Vec::with_capacity(2);
-    // In PCRE, modifierRegex is tried before `(?:\+.*)?$`; for a given start position `i`,
-    // if modifier matches up to a `+` (where remainder has no `\n`), that succeeds even if
-    // the full string doesn't. We try full string AND any `+` positions.
-    ends.push(s.len());
-    for (idx, b) in s.bytes().enumerate() {
-        if b == b'+' && !s[idx + 1..].contains('\n') {
-            ends.push(idx);
-        }
-    }
+    let bytes = s.as_bytes();
+    let len = bytes.len();
+    let is_stop = |b: u8| matches!(b, b'+' | b'\n');
 
-    for (i, _) in s.char_indices() {
-        for &end in &ends {
-            if i <= end
-                && let Some(m) = match_modifier_exact(&s[i..end])
-            {
-                return Some(m);
+    // Whether `$` can hold right after the `+` or newline at `p`.
+    let finishes = |p: usize| {
+        if bytes[p] == b'\n' {
+            return p + 1 == len;
+        }
+        let mut q = p + 1;
+        while q < len && bytes[q] != b'\n' {
+            q += 1;
+        }
+        q == len || q + 1 == len
+    };
+
+    let mut stop = 0;
+    while stop < len && !is_stop(bytes[stop]) {
+        stop += 1;
+    }
+    let mut finishable = stop == len || finishes(stop);
+
+    for i in 0..=len {
+        if i > stop {
+            stop += 1;
+            while stop < len && !is_stop(bytes[stop]) {
+                stop += 1;
             }
+            finishable = stop == len || finishes(stop);
+        }
+        // A match that starts inside a multi-byte character could only be the empty modifier
+        // in front of a `+` or at the end, and both are character boundaries.
+        if finishable
+            && s.is_char_boundary(i)
+            && let Some(m) = match_modifier_exact(&s[i..stop])
+        {
+            return Some(m);
         }
     }
-    // Also check empty match at end of string.
+    // preg_match always succeeds: the empty modifier matches in front of the end.
     Some(ModifierMatch::default())
 }
 
@@ -942,47 +1023,57 @@ fn match_datetime_version(s: &str) -> Option<(&str, ModifierMatch<'_>)> {
     try_pairs(rest, 4, 0)
 }
 
-/// Matches `{(.*?)[.-]?dev$}i` lazily (so `[.-]?` consumes separator before `dev` if present).
+/// Matches `{(.*?)[.-]?dev$}i`: `.` does not cross a newline, so the lazy group starts on the
+/// last line, and the optional separator is taken when it is on that line too.
 fn match_trailing_dev_branch(s: &str) -> Option<&str> {
     if !ends_with_ignore_ascii_case(s, "dev") {
         return None;
     }
-    let before = &s[..s.len() - 3];
-    if let Some(stripped) = before.strip_suffix(['.', '-']) {
-        Some(stripped)
+    let line_start = s.rfind('\n').map_or(0, |pos| pos + 1);
+    let end = s.len() - 3;
+    let start = if end > line_start && matches!(s.as_bytes()[end - 1], b'.' | b'-') {
+        end - 1
     } else {
-        Some(before)
-    }
+        end
+    };
+    Some(&s[line_start..start])
 }
 
 fn matches_bad_alias_target(full_version: &str, version: &str) -> bool {
-    // `{ +as +<version>(?:@(?:stable|RC|beta|alpha|dev))?$}`
-    let stripped = match strip_trailing_stability_flag(full_version) {
-        Some((p, _)) => p,
-        None => full_version,
+    // `{ +as +<version>(?:@(?:stable|RC|beta|alpha|dev))?$}`, case-sensitive, where `$` also
+    // holds in front of a final newline.
+    let ends_with_alias = |text: &str| {
+        text.strip_suffix(version).is_some_and(preceded_by_as)
+            || STABILITY_FLAG_WORDS.iter().any(|&word| {
+                text.strip_suffix(word)
+                    .and_then(|text| text.strip_suffix('@'))
+                    .and_then(|text| text.strip_suffix(version))
+                    .is_some_and(preceded_by_as)
+            })
     };
-    let Some(before) = stripped.strip_suffix(version) else {
-        return false;
-    };
-    let trimmed_right = before.trim_end_matches(' ');
-    if trimmed_right.len() == before.len() {
+    ends_with_alias(full_version) || full_version.strip_suffix('\n').is_some_and(ends_with_alias)
+}
+
+/// Whether `before` ends with ` +as +`: at least one space, `as`, at least one space.
+fn preceded_by_as(before: &str) -> bool {
+    let without_spaces = before.trim_end_matches(' ');
+    if without_spaces.len() == before.len() {
         return false;
     }
-    let Some(before_as) = trimmed_right.strip_suffix("as") else {
-        return false;
-    };
-    before_as.ends_with(' ')
+    without_spaces
+        .strip_suffix("as")
+        .is_some_and(|rest| rest.ends_with(' '))
 }
 
 fn matches_bad_alias_source(full_version: &str, version: &str) -> bool {
-    // `{^<version>(?:@(?:stable|RC|beta|alpha|dev))? +as +}`
+    // `{^<version>(?:@(?:stable|RC|beta|alpha|dev))? +as +}`, case-sensitive.
     let Some(mut rest) = full_version.strip_prefix(version) else {
         return false;
     };
     if let Some(after_at) = rest.strip_prefix('@') {
-        for &word in &["stable", "RC", "beta", "alpha", "dev"] {
-            if starts_with_ignore_ascii_case(after_at, word) {
-                rest = &after_at[word.len()..];
+        for &word in &STABILITY_FLAG_WORDS {
+            if let Some(after_word) = after_at.strip_prefix(word) {
+                rest = after_word;
                 break;
             }
         }
@@ -1032,6 +1123,16 @@ fn match_numeric_branch(s: &str) -> Option<NumericBranchParts<'_>> {
         extra[idx] = Some(part);
     }
     Some((p1, extra[0], extra[1], extra[2]))
+}
+
+/// The text PHP puts in a constraint error message: `$constraint`, with the final newline
+/// that its anchored patterns let stand, when no strip has replaced the variable yet.
+fn php_constraint_text(text: &str, carries_newline: bool) -> String {
+    if carries_newline {
+        format!("{text}\n")
+    } else {
+        text.to_owned()
+    }
 }
 
 /// Splits by `\s*\|\|?\s*` matching PHP `preg_split`.
@@ -1098,9 +1199,19 @@ fn split_and_constraints(s: &str) -> Vec<&str> {
                         while m < bytes.len() && bytes[m] == b' ' {
                             m += 1;
                         }
-                        let la_ok = m < bytes.len() && bytes[m] != b',' && !s[m..].starts_with("as");
+                        // `(?!,|as|$)`, where `$` also holds in front of a final newline.
+                        let la_ok = m < bytes.len()
+                            && bytes[m] != b','
+                            && !(m + 1 == bytes.len() && bytes[m] == b'\n')
+                            && !s[m..].starts_with("as");
+                        // The second ` *` is greedy but backtracks: giving back one space leaves
+                        // the lookahead on a space, which always passes.
                         if la_ok {
                             matched_end = Some(m);
+                            break;
+                        }
+                        if m > j + 1 {
+                            matched_end = Some(m - 1);
                             break;
                         }
                     }
@@ -1208,24 +1319,57 @@ fn match_version_regex(s: &str) -> Option<VersionRegexMatch<'_>> {
 }
 
 fn manipulate_version_parts(v: &VersionRegexMatch<'_>, position: usize, increment: u64) -> String {
-    let mut parts: [String; 4] = [
-        v.p1.to_owned(),
-        v.p2.unwrap_or("").to_owned(),
-        v.p3.unwrap_or("").to_owned(),
-        v.p4.unwrap_or("").to_owned(),
-    ];
-
-    for i in (1..=4).rev() {
-        let idx = i - 1;
-        if i > position {
-            parts[idx] = "0".to_owned();
-        } else if i == position && increment > 0 {
-            let val: u64 = parts[idx].parse().unwrap_or(0);
-            parts[idx] = val.saturating_add(increment).to_string();
+    let mut parts: [&str; 4] = [v.p1, v.p2.unwrap_or(""), v.p3.unwrap_or(""), v.p4.unwrap_or("")];
+    for (idx, part) in parts.iter_mut().enumerate() {
+        if idx + 1 > position {
+            *part = "0";
         }
     }
+    let incremented = (increment > 0).then(|| php_increment(parts[position - 1], increment));
+    parts[position - 1] = incremented.as_deref().unwrap_or(parts[position - 1]);
 
     format!("{}.{}.{}.{}", parts[0], parts[1], parts[2], parts[3])
+}
+
+/// Adds `increment` to a group of digits the way PHP's `+=` does on a numeric string: the sum
+/// is exact while it fits in a 64-bit integer, and beyond that it is a float, which PHP prints
+/// with 14 significant digits.
+fn php_increment(digits: &str, increment: u64) -> String {
+    const PHP_INT_MAX: u64 = i64::MAX as u64;
+    let significant = digits.trim_start_matches('0');
+    let significant = if significant.is_empty() { "0" } else { significant };
+
+    let exact = if significant.len() <= 19 {
+        significant
+            .parse::<u64>()
+            .ok()
+            .filter(|value| *value <= PHP_INT_MAX)
+            .and_then(|value| value.checked_add(increment))
+            .filter(|sum| *sum <= PHP_INT_MAX)
+    } else {
+        None
+    };
+    if let Some(sum) = exact {
+        return sum.to_string();
+    }
+
+    let sum = digits.parse::<f64>().unwrap_or(0.0) + increment as f64;
+    if sum.is_infinite() {
+        return "INF".to_owned();
+    }
+    // Like `%.14G`: 14 significant digits with trailing zeros dropped and an exponent of at
+    // least two digits. PHP then adds `.0` when the result has no decimal point.
+    let scientific = format!("{sum:.13e}");
+    let Some((mantissa, exponent)) = scientific.split_once('e') else {
+        return scientific;
+    };
+    let mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
+    let exponent = exponent.parse::<i32>().unwrap_or(0);
+    if mantissa.contains('.') {
+        format!("{mantissa}E{exponent:+03}")
+    } else {
+        format!("{mantissa}.0E{exponent:+03}")
+    }
 }
 
 /// Matches `^v?(\d++)(?:\.(\d++))?(?:\.(\d++))?(?:\.[xX*])++$`.
@@ -1279,8 +1423,9 @@ fn match_hyphen_range(s: &str) -> Option<(&str, VersionRegexMatch<'_>, &str, Ver
     None
 }
 
-/// Matches `^(<>|!=|>=?|<=?|==?)?\s*(.*)$` (without matching newlines in `.*`).
-fn match_basic_comparator(s: &str) -> Option<(&str, &str)> {
+/// Matches `^(<>|!=|>=?|<=?|==?)?\s*(.*)`: `.*` does not cross a newline and the pattern has
+/// no `$`, so it always matches and whatever follows the first newline is left out.
+fn match_basic_comparator(s: &str) -> (&str, &str) {
     let (op, rest) = if let Some(r) = s.strip_prefix("<>") {
         ("<>", r)
     } else if let Some(r) = s.strip_prefix("!=") {
@@ -1306,11 +1451,11 @@ fn match_basic_comparator(s: &str) -> Option<(&str, &str)> {
     while i < bytes.len() && is_pcre_space(bytes[i]) {
         i += 1;
     }
-    let ver = &rest[i..];
-    if ver.contains('\n') {
-        return None;
-    }
-    Some((op, ver))
+    let ver = match rest[i..].find('\n') {
+        Some(newline) => &rest[i..i + newline],
+        None => &rest[i..],
+    };
+    (op, ver)
 }
 
 fn is_simple_branch_chars(s: &str) -> bool {

@@ -38,6 +38,12 @@ Diagnose common version parsing errors, constraint rejections, branch comparison
 - **Cause:** `MultiConstraint::new` requires at least two sub-constraints, matching PHP's `MultiConstraint::__construct`.
 - **Fix:** use `MultiConstraint::create(constraints, conjunctive)`, which returns `MatchAllConstraint` for zero items, the sole item for one, and an optimized `MultiConstraint` for two or more.
 
+## `Semver::sort` orders equal versions differently from PHP
+
+- **Symptom:** `Semver::sort(["1.0", "01.0"])` returns `["1.0", "01.0"]`, where PHP's `Semver::sort` returns `["01.0", "1.0"]`.
+- **Cause:** PHP ranks either of two versions that compare equal but are spelled differently as the greater one, so their order depends on PHP's `usort`. The port keeps them in input order, which is its one documented difference from PHP.
+- **Fix:** sort the input by your own key before calling `Semver::sort` when the order of such versions matters; the port keeps it. Versions that compare differently always sort as in PHP.
+
 ## Frequently asked questions
 
 ### Does `laravel-rust-semver-core` pull in `laravel-rust` or Tokio?

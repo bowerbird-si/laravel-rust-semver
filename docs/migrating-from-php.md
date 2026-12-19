@@ -71,7 +71,11 @@ fn migrate_example() -> Result<(), laravel_rust_semver::Error> {
 
 ## Deliberate differences from PHP
 
-None. All 39 abilities of `composer/semver` 3.6.1 are covered. Note that `compile(other_operator)` returns the same PHP expression text as upstream for string-level parity and is never evaluated; `CompilingMatcher::match_constraint` evaluates constraints natively in Rust.
+One. `Semver::sort` and `Semver::rsort` keep versions that compare equal but are spelled differently, such as `1.0` and `01.0`, in input order. PHP ranks either of two such versions as the greater one, whichever side it is on, so its `usort` can order them the other way round. Versions that compare differently, and identical versions, sort as in PHP.
+
+`compile(other_operator)` returns the same PHP expression text as upstream for string-level parity and is never evaluated; `CompilingMatcher::match_constraint` evaluates constraints natively in Rust.
+
+Numbers wider than 64 bits saturate at `PHP_INT_MAX` in `Comparator`, as in PHP 8.5.12 and 8.5.13. PHP 8.5.14 compares them exactly.
 
 ## Migration traps
 

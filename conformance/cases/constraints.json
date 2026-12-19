@@ -1863,6 +1863,354 @@
         },
         "operator": "=="
       }
+    },
+    {
+      "id": "constraint-pretty-zero-string",
+      "fn": "constraint.new",
+      "args": {
+        "operator": "==",
+        "version": "1.0.0.0",
+        "pretty": "0"
+      }
+    },
+    {
+      "id": "multi-constraint-pretty-zero-string",
+      "fn": "multi_constraint.new",
+      "args": {
+        "conjunctive": true,
+        "pretty": "0",
+        "constraints": [
+          {
+            "kind": "single",
+            "op": ">=",
+            "version": "1.0.0.0"
+          },
+          {
+            "kind": "single",
+            "op": "<",
+            "version": "2.0.0.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-branch-vs-release-compare-branches",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "dev-main",
+        "b": "1.0.0",
+        "operator": "<",
+        "compare_branches": true
+      }
+    },
+    {
+      "id": "vc-ne-alt-branch-no-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "2",
+        "b": "dev-main",
+        "operator": "<>",
+        "compare_branches": false
+      }
+    },
+    {
+      "id": "vc-ne-alt-branch-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "2",
+        "b": "dev-main",
+        "operator": "<>",
+        "compare_branches": true
+      }
+    },
+    {
+      "id": "vc-eq-alt-same-branches-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "dev-a",
+        "b": "dev-a",
+        "operator": "=",
+        "compare_branches": true
+      }
+    },
+    {
+      "id": "vc-eq-alt-branch-no-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "1",
+        "b": "dev-a",
+        "operator": "=",
+        "compare_branches": false
+      }
+    },
+    {
+      "id": "vc-ne-alt-both-branches",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "dev-a",
+        "b": "dev-b",
+        "operator": "<>",
+        "compare_branches": false
+      }
+    },
+    {
+      "id": "vc-lt-branch-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "1",
+        "b": "dev-a",
+        "operator": "<",
+        "compare_branches": true
+      }
+    },
+    {
+      "id": "vc-gt-branch-cb",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": "1",
+        "b": "dev-a",
+        "operator": ">",
+        "compare_branches": true
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-int-float",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "1",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1.0",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-different-inclusive",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": "<",
+        "a": {
+          "version": "1",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1.0",
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-leading-space",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": " 1",
+          "inclusive": false
+        },
+        "b": {
+          "version": "1",
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-leading-zero",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": "<",
+        "a": {
+          "version": "01",
+          "inclusive": false
+        },
+        "b": {
+          "version": "1",
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-wide-overflow-not-equal",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "9223372036854775807",
+          "inclusive": true
+        },
+        "b": {
+          "version": "9223372036854775808",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-wide-float-equal",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "9223372036854775807",
+          "inclusive": true
+        },
+        "b": {
+          "version": "9223372036854775807.0",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-dotted-versions-by-inclusive",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "1.0.0",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1.0.0.0",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "multi-new-wide-bounds",
+      "fn": "multi_constraint.new",
+      "args": {
+        "conjunctive": true,
+        "constraints": [
+          {
+            "kind": "single",
+            "op": "==",
+            "version": "9223372036854775808"
+          },
+          {
+            "kind": "single",
+            "op": "==",
+            "version": "9223372036854775807.007"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-trailing-space",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "1 ",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1.0 ",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-tab",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": "<",
+        "a": {
+          "version": "1\t",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-form-feed",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "1\f",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1.00 ",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-wide-float",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": " 99999999999999999999999 ",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1e23",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-loose-eq-infinity",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": "1e999 ",
+          "inclusive": true
+        },
+        "b": {
+          "version": "1e999",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-numeric-words",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": "<",
+        "a": {
+          "version": "\f20260115.9999999\n",
+          "inclusive": true
+        },
+        "b": {
+          "version": "  5555555555555555555555555\t",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "bound-cmp-hash-words-nul",
+      "fn": "bound.compare_to",
+      "args": {
+        "operator": ">",
+        "a": {
+          "version": " PL-devstable1.\u0000#abcdev + \f",
+          "inclusive": false
+        },
+        "b": {
+          "version": " d#-dev1#1+.x\u000b",
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "vc-hash-words-compare-branches",
+      "fn": "constraint.version_compare",
+      "args": {
+        "a": " 01#9223372036854775807-alpha",
+        "b": " é\u000b01",
+        "operator": ">",
+        "compare_branches": true
+      }
     }
   ]
 }
