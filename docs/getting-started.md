@@ -5,7 +5,7 @@ Install `laravel-rust-semver` or `laravel-rust-semver-core`, normalize versions,
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.4 if you use the Laravel adapter crate (`laravel-rust-semver`).
+- `laravel-rust` 0.5 if you use the Laravel adapter crate (`laravel-rust-semver`).
 
 ## Installation
 
@@ -19,7 +19,7 @@ Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.1"
+laravel-rust-semver = "0.2"
 ```
 
 If your project does not use Laravel for Rust, depend on the framework-free core crate instead:

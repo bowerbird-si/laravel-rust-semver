@@ -23,7 +23,7 @@ title = "Framework-free core crate"
 text = "Depend on laravel-rust-semver-core for a zero-unsafe, single-dependency (thiserror) library with no web framework or async runtime."
 
 [[feature]]
-title = "Laravel 0.4 validation rules"
+title = "Laravel 0.5 validation rules"
 text = "Ships SemverRule, SemverConstraintRule, and SemverServiceProvider for validating versions, constraints, and minimum stability in Laravel apps."
 
 [[example]]
