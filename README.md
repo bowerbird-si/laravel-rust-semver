@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.2"
+laravel-rust-semver = "0.3"
 ```
 
 ```rust
@@ -70,7 +70,7 @@ Add `laravel-rust-semver` for the Laravel for Rust validation rules (`SemverRule
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.2"
+laravel-rust-semver = "0.3"
 ```
 
 See the [guide](https://oss.bowerbird.si/semver/docs/) for setup, constraint syntax, cookbook recipes, PHP migration notes, and troubleshooting.
@@ -80,7 +80,7 @@ See the [guide](https://oss.bowerbird.si/semver/docs/) for setup, constraint syn
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-semver` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-semver` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-semver-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
