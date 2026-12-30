@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.3"
+laravel-rust-semver = "0.4"
 ```
 
 ```rust
@@ -62,7 +62,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 One. `Semver::sort` and `Semver::rsort` keep versions that compare equal but are spelled differently (`1.0` and `01.0`) in input order; PHP can order them the other way round. Every other ability is covered and verified against PHP-generated fixtures (`Constraint::compile`, `MultiConstraint::compile`, `MatchAllConstraint::compile`, and `MatchNoneConstraint::compile` emit the same PHP expression strings for parity and are never evaluated).
 
-Numbers wider than 64 bits saturate at `PHP_INT_MAX`, as in the pinned PHP 8.5.12 and in PHP 8.5.13: `Comparator::equal_to("9223372036854775807", "9223372036854775808")` is `true`. PHP 8.5.14 compares them exactly.
+Numeric version parts compare exactly, as in PHP 8.5.14. For example, `9223372036854775807` sorts before `9223372036854775808`. Older PHP versions can treat these parts as equal.
 
 ## Installation and configuration
 
@@ -70,7 +70,7 @@ Add `laravel-rust-semver` for the Laravel for Rust validation rules (`SemverRule
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.3"
+laravel-rust-semver = "0.4"
 ```
 
 See the [guide](https://oss.bowerbird.si/semver/docs/) for setup, constraint syntax, cookbook recipes, PHP migration notes, and troubleshooting.
@@ -85,7 +85,7 @@ See the [guide](https://oss.bowerbird.si/semver/docs/) for setup, constraint syn
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-34 tests · 807 PHP fixtures (counted by `kit readme`)
+34 tests · 811 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

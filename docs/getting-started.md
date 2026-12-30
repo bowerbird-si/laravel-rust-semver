@@ -19,7 +19,7 @@ Or add it directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-semver = "0.3"
+laravel-rust-semver = "0.4"
 ```
 
 If your project does not use Laravel for Rust, depend on the framework-free core crate instead:

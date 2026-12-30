@@ -2,7 +2,7 @@
     "generated_by": {
         "format_version": 1,
         "generator": "conformance/php/generate.php",
-        "php": "8.5.12",
+        "php": "8.5.14",
         "packages": {
             "composer/semver": "3.6.1"
         }

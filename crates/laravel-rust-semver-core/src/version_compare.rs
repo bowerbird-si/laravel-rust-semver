@@ -25,20 +25,11 @@ fn word_order(word: &[u8]) -> i8 {
     }
 }
 
-/// The leading digits of a word as 64-bit PHP reads them: a value that does not fit in 64 bits
-/// saturates at `PHP_INT_MAX`.
-fn leading_number(word: &[u8]) -> i64 {
-    let mut value: u64 = 0;
-    for &b in word {
-        if !b.is_ascii_digit() {
-            break;
-        }
-        value = value.saturating_mul(10).saturating_add(u64::from(b - b'0'));
-        if value >= i64::MAX as u64 {
-            return i64::MAX;
-        }
-    }
-    value as i64
+/// Compare digit runs by significant length, then by their decimal digits.
+fn leading_number(word: &[u8]) -> (usize, &[u8]) {
+    let digits = &word[..word.iter().take_while(|b| b.is_ascii_digit()).count()];
+    let significant = &digits[digits.iter().take_while(|&&b| b == b'0').count()..];
+    (significant.len(), significant)
 }
 
 fn compare_words(a: &[u8], b: &[u8]) -> Ordering {
@@ -351,8 +342,7 @@ fn compare_tokens(a: &mut Tokens<'_>, b: &mut Tokens<'_>) -> Ordering {
 /// Compares two version strings using PHP's `version_compare` ordering rules.
 ///
 /// Matches PHP's `version_compare($a, $b)` two-argument return value (`-1`, `0`, `1`) on 64-bit
-/// PHP 8.5. PHP 8.5.14 started comparing numbers wider than 64 bits exactly; this follows the
-/// pinned PHP 8.5.12, where they saturate at `PHP_INT_MAX`.
+/// PHP 8.5.14, including numeric parts wider than 64 bits.
 #[must_use]
 pub fn php_version_compare(a: &str, b: &str) -> Ordering {
     let (bytes_a, bytes_b) = (a.as_bytes(), b.as_bytes());

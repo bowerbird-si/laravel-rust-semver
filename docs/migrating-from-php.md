@@ -75,7 +75,7 @@ One. `Semver::sort` and `Semver::rsort` keep versions that compare equal but are
 
 `compile(other_operator)` returns the same PHP expression text as upstream for string-level parity and is never evaluated; `CompilingMatcher::match_constraint` evaluates constraints natively in Rust.
 
-Numbers wider than 64 bits saturate at `PHP_INT_MAX` in `Comparator`, as in PHP 8.5.12 and 8.5.13. PHP 8.5.14 compares them exactly.
+Numeric version parts compare exactly, as in PHP 8.5.14. For example, `9223372036854775807` sorts before `9223372036854775808`. Older PHP versions can treat these parts as equal.
 
 ## Migration traps
 

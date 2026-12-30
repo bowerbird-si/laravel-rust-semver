@@ -2683,6 +2683,34 @@
       "args": {
         "constraints": "9223372036854775808,9223372036854775807.007"
       }
+    },
+    {
+      "id": "normalize-patck-upper",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0-patcK"
+      }
+    },
+    {
+      "id": "parse-constraints-patck",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0-patck"
+      }
+    },
+    {
+      "id": "normalize-long-s",
+      "fn": "version_parser.normalize",
+      "args": {
+        "version": "1.0-ſtable"
+      }
+    },
+    {
+      "id": "parse-constraints-long-s",
+      "fn": "version_parser.parse_constraints",
+      "args": {
+        "constraints": "1.0-ſtable"
+      }
     }
   ]
 }

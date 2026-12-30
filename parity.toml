@@ -11,24 +11,24 @@ url = "https://github.com/composer/semver"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+image = "php:8.5.14-cli-bookworm@sha256:a46a30aa1caf32c10565e24aba8c311842c48befea929bfe8881f4aaa6dd056d"
 php = "8.5"
 
 [environment.packages]
 "composer/semver" = "3.6.1"
 
 [regenerate]
-setup = "install-php-extensions @composer >/dev/null"
+setup = "curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o /usr/local/bin/composer && echo '564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  /usr/local/bin/composer' | sha256sum -c - && chmod +x /usr/local/bin/composer"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 807
+count = 811
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-19
+verified = 2026-12-30
 
 # ---------------------------------------------------------------------------
 # VersionParser
@@ -287,7 +287,7 @@ tests = [
   "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::version_compare_reads_parts_like_php",
   "conformance/fixtures/comparator.json#cmp-leading-plus-vs-letter",
   "conformance/fixtures/comparator.json#cmp-leading-dot-two-parts",
-  "conformance/fixtures/comparator.json#cmp-overflow-saturates",
+  "conformance/fixtures/comparator.json#cmp-overflow-distinct",
   "conformance/fixtures/comparator.json#cmp-nul-truncates",
   "crates/laravel-rust-semver-core/tests/unit_and_edge.rs::version_compare_follows_php_on_every_byte",
   "conformance/fixtures/comparator.json#cmp-hash-after-version-equals-none",
@@ -298,7 +298,7 @@ tests = [
   "conformance/fixtures/comparator.json#cmp-number-equals-hash-with-empty-words",
   "conformance/fixtures/comparator.json#cmp-hash-vs-number-then-hash-word",
   "conformance/fixtures/comparator.json#cmp-number-vs-hash-separator-words",
-  "conformance/fixtures/comparator.json#cmp-wide-numbers-saturate",
+  "conformance/fixtures/comparator.json#cmp-wide-numbers-distinct",
 ]
 
 # ---------------------------------------------------------------------------

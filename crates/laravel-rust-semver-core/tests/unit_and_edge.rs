@@ -227,10 +227,10 @@ fn version_compare_reads_parts_like_php() {
     assert_eq!(php_version_compare(".x", "x.x"), Ordering::Equal);
     assert_eq!(php_version_compare("1.0-x", "1.0-dev"), Ordering::Less);
     assert_eq!(php_version_compare("1.0-pl", "1.0"), Ordering::Greater);
-    // Beyond 64 bits both sides saturate, as strtol does in PHP.
+    // Wide parts retain all their digits.
     assert_eq!(
         php_version_compare("9223372036854775807", "9223372036854775808"),
-        Ordering::Equal
+        Ordering::Less
     );
     assert_eq!(
         php_version_compare("1.000000000000000000009", "1.000000000000000000010"),
@@ -293,7 +293,7 @@ fn bound_compare_to_reads_versions_like_php() {
     assert!(!bound("1").compare_to(&bound("1.0"), ">").unwrap());
     assert!(!bound(" 1").compare_to(&bound("1"), "<").unwrap());
     assert!(
-        bound("9223372036854775807")
+        !bound("9223372036854775807")
             .compare_to(&bound("9223372036854775808"), ">")
             .unwrap()
     );

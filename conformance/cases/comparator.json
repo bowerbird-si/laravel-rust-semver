@@ -552,7 +552,7 @@
       }
     },
     {
-      "id": "cmp-overflow-saturates",
+      "id": "cmp-overflow-distinct",
       "fn": "comparator.compare",
       "args": {
         "version1": "9999999999999999999999999999999990",
@@ -1038,7 +1038,7 @@
       }
     },
     {
-      "id": "cmp-wide-numbers-saturate",
+      "id": "cmp-wide-numbers-distinct",
       "fn": "comparator.compare",
       "args": {
         "version1": "18446744073709551616",

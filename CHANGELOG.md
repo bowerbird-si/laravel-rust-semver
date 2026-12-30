@@ -6,6 +6,22 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Numeric version parts now compare exactly, following PHP 8.5.14. Wide parts can change the order of versions and constraint bounds.
+
+### Migration from 0.3
+
+Check comparisons that relied on values above the signed 64-bit maximum comparing equal.
+
+Before:
+
+    Comparator::equal_to("9223372036854775807", "9223372036854775808") // true
+
+After:
+
+    Comparator::equal_to("9223372036854775807", "9223372036854775808") // false
+
 ## [0.3.0] - 2026-12-27
 
 Requires `laravel-rust` 0.7.

@@ -2,7 +2,7 @@
     "generated_by": {
         "format_version": 1,
         "generator": "conformance/php/generate.php",
-        "php": "8.5.12",
+        "php": "8.5.14",
         "packages": {
             "composer/semver": "3.6.1"
         }
@@ -756,7 +756,7 @@
             }
         },
         {
-            "id": "cmp-overflow-saturates",
+            "id": "cmp-overflow-distinct",
             "fn": "comparator.compare",
             "args": {
                 "version1": "9999999999999999999999999999999990",
@@ -764,7 +764,7 @@
                 "version2": "9000000000000000000000000000000001"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -788,7 +788,7 @@
                 "version2": "9223372036854775808"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1404,7 +1404,7 @@
             }
         },
         {
-            "id": "cmp-wide-numbers-saturate",
+            "id": "cmp-wide-numbers-distinct",
             "fn": "comparator.compare",
             "args": {
                 "version1": "18446744073709551616",
@@ -1412,7 +1412,7 @@
                 "version2": "18446744073709551617"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1424,7 +1424,7 @@
                 "version2": "9223372036854775807.007"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1652,7 +1652,7 @@
                 "version2": "\tV99999999999999999999"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1676,7 +1676,7 @@
                 "version2": " 9223372036854775808"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1724,7 +1724,7 @@
                 "version2": "  9223372036854775807#2026-abc_9999999999999999999@stable "
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
@@ -1736,7 +1736,7 @@
                 "version2": "9223372036854775807#abc1@-"
             },
             "out": {
-                "ok": true
+                "ok": false
             }
         },
         {
