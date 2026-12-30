@@ -6,6 +6,8 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
 ### Changed
 
 - **Breaking:** Numeric version parts now compare exactly, following PHP 8.5.14. Wide parts can change the order of versions and constraint bounds.

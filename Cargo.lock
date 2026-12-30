@@ -1971,7 +1971,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-semver"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "laravel-rust",
  "laravel-rust-semver-core",
@@ -1982,7 +1982,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-semver-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "serde_json",
  "thiserror",
