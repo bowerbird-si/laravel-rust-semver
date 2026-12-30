@@ -18,7 +18,7 @@ php = "8.5"
 "composer/semver" = "3.6.1"
 
 [regenerate]
-setup = "curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o /usr/local/bin/composer && echo '564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  /usr/local/bin/composer' | sha256sum -c - && chmod +x /usr/local/bin/composer"
+setup = "apt-get update -qq && apt-get install -y -qq --no-install-recommends unzip && curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o /usr/local/bin/composer && echo '564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  /usr/local/bin/composer' | sha256sum -c - && chmod +x /usr/local/bin/composer"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
